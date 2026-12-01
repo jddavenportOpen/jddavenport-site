@@ -47,9 +47,18 @@
       "source": "/newsletter/drafts",
       "destination": "/newsletter/drafts/",
       "permanent": true
+    },
+    {
+      "source": "/sundance-trip/",
+      "destination": "/sundance-trip",
+      "permanent": true
     }
   ],
   "rewrites": [
+    {
+      "source": "/sundance-trip",
+      "destination": "/sundance-trip.html"
+    },
     {
       "source": "/privacy",
       "destination": "/privacy.html"
@@ -150,6 +159,15 @@
     },
     {
       "source": "/newsletter/contribute.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/sundance-trip",
       "headers": [
         {
           "key": "X-Robots-Tag",
