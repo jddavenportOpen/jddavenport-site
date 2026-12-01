@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sundance · JD and Sam · January 8 to 10</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Our Sundance weekend: itinerary and to-dos.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --f-serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --bg:#FFFBF6;--ink:#1A2236;--muted:#566079;--blue:#0358F7;--sun:#A3481F;
+  --line:rgba(26,34,54,.16);--card:#FFFFFF;
+  --coral:#FF8A5C;--night:#090D18;--dusk:#0D1B2E;
+  --n-ink:#F7F0E8;--n-muted:#A8B2CA;--n-sun:#FFA27A;--n-line:rgba(247,240,232,.18);
+  --gutter:16px;
+}
+@media (min-width:720px){:root{--gutter:32px}}
+html{font-size:16px;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font:400 17px/1.6 var(--f-sans);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;letter-spacing:-0.005em}
+a{color:var(--blue)}
+a:focus-visible,input:focus-visible+span{outline:none;box-shadow:0 0 0 4px rgba(3,88,247,.35);border-radius:6px}
+.wrap{max-width:780px;margin:0 auto;padding:0 var(--gutter)}
+header.hero{background:linear-gradient(180deg,var(--dusk) 0%,#1B2D4A 55%,#7A4A52 85%,var(--coral) 100%);color:var(--n-ink);padding:56px 0 64px}
+.kicker{font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.18em;color:var(--n-sun)}
+.kicker::before{content:"\25CF";margin-right:8px}
+h1{font:500 clamp(38px,8vw,60px)/1.05 var(--f-serif);letter-spacing:-0.02em;margin:16px 0 12px}
+.hero p{color:var(--n-muted);max-width:560px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0;margin-top:32px;border-top:1px solid var(--n-line)}
+.facts div{padding:14px 12px 0 0}
+.facts b{display:block;font:500 11px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.14em;color:var(--n-muted)}
+.facts span{font-size:16px;color:var(--n-ink)}
+section{padding:56px 0 8px}
+h2{font:500 30px/1.15 var(--f-serif);letter-spacing:-0.02em;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:24px}
+.day{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--sun);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.day h3{font:600 13px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.14em;color:var(--sun);margin-bottom:12px}
+.day ol{list-style:none}
+.day li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.day li:first-child{border-top:0}
+.t{font:500 14px/1.6 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.note{font-size:15px;color:var(--muted)}
+.todo{list-style:none}
+.todo li{border-top:1px solid var(--line)}
+.todo li:last-child{border-bottom:1px solid var(--line)}
+.todo label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:16px 4px;cursor:pointer;align-items:start}
+.todo input{position:absolute;opacity:0;width:1px;height:1px}
+.box{width:22px;height:22px;border:1.5px solid var(--muted);border-radius:6px;margin-top:2px;display:grid;place-items:center;background:var(--card)}
+.todo input:checked+.box{background:var(--blue);border-color:var(--blue)}
+.todo input:checked+.box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input:checked~.txt .what{text-decoration:line-through;color:var(--muted)}
+.what{font-weight:500}
+.how{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font:500 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;padding:4px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.tag.done{background:rgba(3,88,247,.1);color:var(--blue)}
+.tag.next{background:rgba(163,72,31,.12);color:var(--sun)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:10px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+tr.total td{font-weight:600;border-top:1.5px solid var(--ink)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.idea b{display:block;margin-bottom:4px}
+.idea span{font-size:15px;color:var(--muted)}
+footer{margin-top:64px;background:var(--night);color:var(--n-muted);padding:28px 0;font:400 13px/1.6 var(--f-mono)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">JD and Sam · weekend away</div>
+    <h1>Sundance, January 8 to 10</h1>
+    <p>Two nights up the canyon. A room with a hot tub, a day snowboarding, a silversmithing class together, and one good dinner.</p>
+    <div class="facts">
+      <div><b>When</b><span>Fri Jan 8 to Sun Jan 10</span></div>
+      <div><b>Kids</b><span>With Susan</span></div>
+      <div><b>Where</b><span>Sundance Mountain Resort</span></div>
+      <div><b>Drive</b><span>About 30 min up Provo Canyon</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="itinerary">
+  <h2>Itinerary</h2>
+  <p class="sub">A plan, not a schedule. Anything here can move.</p>
+
+  <div class="day">
+    <h3>Friday · January 8</h3>
+    <ol>
+      <li><span class="t">Afternoon</span><span>Drop the kids at Susan's. Drive up Provo Canyon.</span></li>
+      <li><span class="t">3:00 pm</span><span>Silversmithing class at the Sundance Art Studio, 2 hours. Make each other a ring (or a bracelet or pendant). You take it home the same day.</span></li>
+      <li><span class="t">5:00 pm</span><span>Check in. Hot tub.</span></li>
+      <li><span class="t">Evening</span><span>Easy dinner in the village. Optional: a couple of hours of night riding to warm up the legs (night lifts run Monday to Saturday).</span></li>
+    </ol>
+  </div>
+
+  <div class="day">
+    <h3>Saturday · January 9</h3>
+    <ol>
+      <li><span class="t">8:30 am</span><span>Breakfast, pick up rental boards.</span></li>
+      <li><span class="t">9:00 am</span><span>Snowboarding. Optional 2 hour lesson in the morning if either of us is rusty.</span></li>
+      <li><span class="t">Noon</span><span>Lunch on the mountain.</span></li>
+      <li><span class="t">1:00 pm</span><span>Back out until the legs quit.</span></li>
+      <li><span class="t">4:00 pm</span><span>Hot tub, or a couples treatment at the spa.</span></li>
+      <li><span class="t">7:00 pm</span><span>Dinner at the Tree Room.</span></li>
+    </ol>
+  </div>
+
+  <div class="day">
+    <h3>Sunday · January 10</h3>
+    <ol>
+      <li><span class="t">Morning</span><span>Sleep in. One more hot tub.</span></li>
+      <li><span class="t">Midday</span><span>Check out (asking for a late checkout). Church.</span></li>
+      <li><span class="t">Evening</span><span>Pick up the kids from Susan's and head home.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="todos">
+  <h2>To-dos</h2>
+  <p class="sub">Tap to check one off. It saves on this phone.</p>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-id="susan" checked disabled><span class="box"></span><span class="txt"><span class="what">Confirm Susan can watch the kids, Jan 8 to 10</span><span class="tag done">Done</span><span class="how">She picked the dates.</span></span></label></li>
+    <li><label><input type="checkbox" data-id="room"><span class="box"></span><span class="txt"><span class="what">Book a room with a guaranteed private hot tub</span><span class="tag next">In progress</span><span class="how">Our assistant is calling Sundance reservations (800-892-1600) to find one and get the price and cancellation policy. Mountain Suite hot tubs are "on request" only. The cabins have their own. JD pays and confirms.</span></span></label></li>
+    <li><label><input type="checkbox" data-id="silver"><span class="box"></span><span class="txt"><span class="what">Book the silversmithing class for two</span><span class="how">Art Studio, 801-223-4535. $150 each. 10:00, 12:30 or 3:00. Book at least 2 days ahead. <a href="https://www.sundanceresort.com/art-studio/jewelry-making-class">Class page</a></span></span></label></li>
+    <li><label><input type="checkbox" data-id="lift"><span class="box"></span><span class="txt"><span class="what">Pre-buy lift tickets</span><span class="how">Saturday day tickets for two, plus Friday night if we ride. Buying online is cheaper than the window. <a href="https://www.sundanceresort.com/tickets-passes/">Tickets</a></span></span></label></li>
+    <li><label><input type="checkbox" data-id="rent"><span class="box"></span><span class="txt"><span class="what">Reserve snowboard rentals</span><span class="how">Board and boots for both of us, Saturday (and Friday night if we ride). <a href="https://www.sundanceresort.com/winter-activities/rentals-demos">Rentals</a></span></span></label></li>
+    <li><label><input type="checkbox" data-id="lesson"><span class="box"></span><span class="txt"><span class="what">Decide on a lesson</span><span class="how">Optional. Ticket office 801-223-4849.</span></span></label></li>
+    <li><label><input type="checkbox" data-id="tree"><span class="box"></span><span class="txt"><span class="what">Dinner reservation: Tree Room, Saturday 7:00</span><span class="how">Book early. It is small and fills on weekends.</span></span></label></li>
+    <li><label><input type="checkbox" data-id="spa"><span class="box"></span><span class="txt"><span class="what">Spa treatment</span><span class="how">Optional. Saturday late afternoon.</span></span></label></li>
+    <li><label><input type="checkbox" data-id="times"><span class="box"></span><span class="txt"><span class="what">Set drop-off and pickup times with Susan</span></span></label></li>
+    <li><label><input type="checkbox" data-id="pack"><span class="box"></span><span class="txt"><span class="what">Pack</span><span class="how">Snow pants, jackets, gloves, goggles, helmets if we have them, base layers, swimsuits, a nice outfit for dinner, church clothes.</span></span></label></li>
+  </ul>
+</section>
+
+<section id="cost">
+  <h2>Rough cost</h2>
+  <p class="sub">Estimates from the resort's own pages. The room is the open number.</p>
+  <table>
+    <tr><td>Room, 2 nights</td><td>pending call</td></tr>
+    <tr><td>Silversmithing, 2 people</td><td>$300</td></tr>
+    <tr><td>Lift tickets, Saturday day, 2 people</td><td>~$240</td></tr>
+    <tr><td>Board rentals, Saturday, 2 people</td><td>~$100</td></tr>
+    <tr><td>Friday night riding, tickets and rentals (optional)</td><td>~$220</td></tr>
+    <tr><td>Tree Room dinner</td><td>~$150 to 200</td></tr>
+    <tr class="total"><td>Everything but the room</td><td>~$790 to 1,060</td></tr>
+  </table>
+</section>
+
+<section id="ideas">
+  <h2>If we have time</h2>
+  <p class="sub">Other things up there.</p>
+  <div class="ideas">
+    <div class="idea"><b>ZipTour</b><span>About 2 miles of zipline with a 2,100 ft drop.</span></div>
+    <div class="idea"><b>Nordic Center</b><span>15+ km of groomed snowshoe and cross-country trails.</span></div>
+    <div class="idea"><b>Night owl snowshoe</b><span>A guided snowshoe walk after dark.</span></div>
+    <div class="idea"><b>Yoga and nature walks</b><span>The resort lists these as free for lodging guests.</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Made for Sam · updated December 1, 2026</div></footer>
+
+<script>
+(function(){
+  var KEY='sundance-trip-2027';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  document.querySelectorAll('.todo input:not([disabled])').forEach(function(box){
+    if(saved[box.dataset.id])box.checked=true;
+    box.addEventListener('change',function(){
+      saved[box.dataset.id]=box.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
