@@ -70,7 +70,7 @@
     {
       "id": "foundry",
       "title": "BYU AI Foundry",
-      "lede": "I founded the Foundry in 2025 and run it. Nearly a dozen projects have shipped through it. These are some of them, plus the Claude Code plugins the teams build with.",
+      "lede": "I founded the Foundry in 2025 and run it. 12+ projects have shipped through it. These are some of them, plus the Claude Code plugins the teams build with.",
       "items": [
         {
           "slug": "ai-foundry-program",
