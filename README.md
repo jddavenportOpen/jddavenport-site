@@ -12,8 +12,7 @@ Calendar for real availability and write the meeting back.
 index.html          landing page
 book.html           /book  — self-serve scheduling UI
 teardown.html       /teardown — writeup
-resume.html         /resume  (generated: tools/resume/build_resume.py)
-resume.pdf          /resume.pdf  (generated, same source)
+resume.pdf          /resume.pdf
 vercel.json         rewrites (/book, /teardown) — no build command, output is the repo root
 images/, public/    headshot, OG image, build screenshots
 api/
