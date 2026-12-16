@@ -236,7 +236,7 @@ def nav_items(path):
     for label, href in NAV:
         cur = ' aria-current="page"' if path == href else ""
         out.append(f'        <li><a class="tap" href="{href}"{cur}>{label}</a></li>')
-    out.append('        <li><a class="tap cv" href="/resume.pdf">Resume</a></li>')
+    out.append('        <li><a class="tap cv" href="/resume">Resume</a></li>')
     return "\n".join(out)
 
 

@@ -1,0 +1,139 @@
+{
+  "name": "JD Davenport",
+  "headline": "AI Product Manager · Founder, BYU AI Foundry · Former Principal PM, National Grid",
+  "bar_note": "Last updated December 2026.",
+  "contact": [
+    {
+      "label": "me@jddavenport.com",
+      "href": "mailto:me@jddavenport.com"
+    },
+    {
+      "label": "jddavenport.com",
+      "href": "https://jddavenport.com"
+    },
+    {
+      "label": "linkedin.com/in/jd-davenport",
+      "href": "https://www.linkedin.com/in/jd-davenport/"
+    },
+    {
+      "label": "github.com/jddavenportOpen",
+      "href": "https://github.com/jddavenportOpen"
+    },
+    {
+      "label": "Provo, UT"
+    }
+  ],
+  "summary": "AI product manager with 8+ years in product, engineering and consulting. I take AI products from idea to launch, and I've built 100+ agents for my own system, Nerve Center. Available to start now.",
+  "stats": [
+    {
+      "value": "3,000+",
+      "label": "monthly users on the GenAI platform I launched at National Grid"
+    },
+    {
+      "value": "$2M to $20M+",
+      "label": "a year in chargeback on the cloud platform I grew at National Grid"
+    },
+    {
+      "value": "12+",
+      "label": "projects shipped through the BYU AI Foundry"
+    }
+  ],
+  "experience": [
+    {
+      "org": "BYU AI Foundry",
+      "role": "Founder and Managing Director",
+      "dates": "2025 - Present",
+      "context": "An applied-AI product studio inside BYU's Marriott School",
+      "bullets": [
+        "Own product strategy across 12+ projects shipped through the BYU AI Foundry, including a HIPAA-architected care-coordination platform.",
+        "8 clients said yes in the Foundry's first year and 4 have signed so far.",
+        "A managing partner at BCG X agreed to join our advisory board."
+      ]
+    },
+    {
+      "org": "Siemens",
+      "role": "XPS Leadership Summer Intern",
+      "dates": "Summer 2026",
+      "bullets": [
+        "Built Spark AI from my manager's idea: an internal tool that installs a library of single-job Claude Code agents.",
+        "Demoed it live to the team and presented a 3, 6 and 12 month AI plan to Siemens US leadership."
+      ]
+    },
+    {
+      "org": "National Grid",
+      "role": "Principal Product Manager",
+      "dates": "2022 - 2025",
+      "bullets": [
+        "Launched an internal GenAI platform to 3,000+ monthly users, using RAG over company docs; benchmarked and selected models for production with ML and research teams.",
+        "Convinced 7 business-unit presidents to fund a new cloud services platform, then grew it from $2M to $20M+ a year in chargeback.",
+        "Built an IaC service that standardized 100+ tools and cut cloud deployment from weeks to minutes.",
+        "Redesigned the cloud platform's packaging and onboarding, raising engagement with cloud products 37%.",
+        "Led 2 PMs, 6 platform engineers, 2 architects and 1 QA manager; promoted twice in 2 years to Principal PM."
+      ]
+    },
+    {
+      "org": "Deloitte",
+      "role": "Machine Learning Consultant",
+      "dates": "2020 - 2022",
+      "bullets": [
+        "Pfizer: managed the development of an ML contact-center product during COVID-19, cutting average queue time from 75 to 15 minutes.",
+        "General Motors: designed and deployed a clustering algorithm to prune low-value configurations, saving $17.5M."
+      ]
+    },
+    {
+      "org": "Brio Energy and Surge Software",
+      "role": "Full-Stack Developer to Product Owner",
+      "dates": "2017 - 2020",
+      "bullets": [
+        "Brio: built a CRM for the solar sales team that cut accounting-to-sales turnaround from 5 days to 15 minutes.",
+        "Brio: shipped backend microservices that cut accounting spend by $745K a year.",
+        "Surge: launched 12 APIs in 3.5 months that increased leads 17%."
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Nerve Center",
+      "line": "My own agent system on Claude Code: 100+ agents built since February 2026."
+    },
+    {
+      "name": "ethos-gate",
+      "url": "https://github.com/jddavenportOpen/ethos-gate",
+      "line": "Claude Code hooks that block an agent's push, deploy or delete until it has run tests."
+    },
+    {
+      "name": "agent-evals-starter",
+      "url": "https://github.com/jddavenportOpen/agent-evals-starter",
+      "line": "An offline 24-task agent eval where a do-nothing agent passes 6 of 24 tasks."
+    }
+  ],
+  "education": [
+    {
+      "school": "BYU Marriott School of Business",
+      "credential": "MBA Candidate",
+      "dates": "2025 - 2027",
+      "note": "President, Product Management Association"
+    },
+    {
+      "school": "Georgia Institute of Technology",
+      "credential": "Graduate coursework in analytics (OMSA)",
+      "dates": "2020 - 2022"
+    },
+    {
+      "school": "Brigham Young University",
+      "credential": "B.S., Information Systems",
+      "dates": "2020"
+    }
+  ],
+  "skills": [
+    {
+      "group": "AI",
+      "items": "LLM products, RAG, multi-agent systems, evals, Claude API, Claude Code, MCP, ML (NLP, clustering)"
+    },
+    {
+      "group": "Technical",
+      "items": "Python, TypeScript, React, SQL, Azure (AKS), AWS, GCP, Snowflake, Infrastructure as Code"
+    }
+  ],
+  "_source": "Every claim traces to ~/clawd/projects/jd-portfolio/FACTS.md (verified / JD-attested / JD ruling). Fact-gated 2026-12-16. Deloitte title = JD's 10-12 pick (FACTS: needs-JD exit title)."
+}

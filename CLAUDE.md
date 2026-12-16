@@ -57,9 +57,11 @@ served file has to be added to that curated set or it will 404 in prod.
 
 `/showcase` is the QR target printed on JD's business cards (2026-09-24) and
 `/brain` is linked from it. Removing either breaks printed cards: both are
-watched for uptime. `resume.pdf` is the 2-page main resume, general Anthropic PM
-(since 2026-11-22: `JD-Davenport-AIPM-2page-f10-public`, the public copy of the pinned `ai-pm-f9` family master with the 2026-11-23 edits in
-`~/clawd/domains/recruiting/state/resumes/public/`; rebuild there with `master_resume_build.py`, never hand-edit the PDF).
+watched for uptime. `/resume` (resume.html) and `resume.pdf` are the public one-page resume, both GENERATED from
+`tools/resume/resume.json` by `python3 tools/resume/build_resume.py --pdf` (the PDF is the same HTML printed
+by Chromium, so the two cannot drift). Every claim in resume.json must come from
+`~/clawd/projects/jd-portfolio/FACTS.md`; edit the JSON and rebuild, never hand-edit the HTML or PDF.
+(Since 2026-12-16. Before that, resume.pdf was a recruiting-pipeline master, `f11-public`.)
 
 The curation is load-bearing, not cosmetic: `api/send-email-via-gog.js` in this
 private repo contains a hardcoded `GOG_KEYRING_PASSWORD`, and it is not in the
