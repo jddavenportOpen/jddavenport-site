@@ -19,7 +19,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(teardown|showcase|brain|newsletter|work|projects|resume)/",
+      "source": "/:page(teardown|showcase|brain|newsletter|work|projects)/",
       "destination": "/:page",
       "permanent": true
     },
@@ -55,10 +55,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/resume",
-      "destination": "/resume.html"
-    },
     {
       "source": "/sundance-trip",
       "destination": "/sundance-trip.html"
