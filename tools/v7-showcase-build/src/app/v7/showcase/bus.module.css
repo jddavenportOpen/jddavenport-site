@@ -1,0 +1,56 @@
+/* The "Agents talking to each other" card (BusRing.tsx). Warm Graphite tokens
+   only. The graph fills the room left, then a one-line key and the busiest
+   links, so a tall phone card has no empty foot. */
+
+.frame { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 12px; min-width: 0; }
+.stage { position: relative; flex: 1; min-height: 0; }
+
+.ring { position: absolute; inset: 0; }
+.ring svg { display: block; overflow: visible; }
+.guide { fill: none; stroke: var(--border-subtle); stroke-dasharray: 2 4; }
+.edge { fill: none; stroke-linecap: round; }
+.node { fill: var(--text-3); fill-opacity: 0.85; stroke: var(--bg-canvas); stroke-width: 1.5; }
+.hub { fill: var(--text-1); stroke: var(--bg-canvas); stroke-width: 2; }
+.rider { opacity: 0.95; }
+.label {
+  font-size: 11px;
+  font-weight: 540;
+  fill: var(--text-2);
+  paint-order: stroke;
+  stroke: var(--bg-canvas);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+/* A hub's name (round 5: the second hub had none): a step up from the ring's. */
+.hubLabel { font-size: 12px; font-weight: 640; fill: var(--text-1); stroke-width: 4px; }
+/* Round 6: a plate of the stage's colour under each label, so no name is read
+   through the edges bundled beneath it. */
+.plate { fill: var(--bg-canvas); fill-opacity: 0.86; }
+
+.key {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-3);
+}
+.keyItem { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.keyLine { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+/* Recruiter mode's key (round 6): the volume ramp, a trickle to the busiest. */
+.keyRamp {
+  display: inline-block;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--text-3), var(--accent));
+}
+
+.links { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.link { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-2); min-width: 0; }
+.linkDot { width: 6px; height: 6px; border-radius: var(--radius-pill); flex-shrink: 0; }
+.linkText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linkCount { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .rider { display: none; } }

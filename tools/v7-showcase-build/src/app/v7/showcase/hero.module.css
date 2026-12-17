@@ -1,0 +1,321 @@
+/* Showcase hero: the replayed day, full-bleed on a phone, a wide card above.
+   Warm Graphite tokens only; weights on the 440/540/640 ramp. */
+
+.hero {
+  position: relative;
+  /* Full-bleed on a phone: cancel the shell's 16px gutters. */
+  margin: 0 -16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 70% 0%, color-mix(in oklch, var(--state-working) 7%, transparent), transparent 70%),
+    var(--viz-canvas, var(--bg-canvas));
+  isolation: isolate;
+}
+@media (min-width: 768px) {
+  .hero {
+    margin: 0;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+  }
+}
+
+/* Round 3: the claim and its proof first (headline + three live counters),
+   then the clock and its controls, then the stage, then the day's totals.
+   On a phone the stage fills what is left of the first screen. */
+.canvas { position: relative; height: clamp(340px, calc(100dvh - 330px), 520px); }
+@media (min-width: 768px) { .canvas { height: 420px; } }
+@media (min-width: 1100px) { .canvas { height: 440px; } }
+.canvas canvas { display: block; width: 100%; height: 100%; }
+.canvas::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--space-2);
+  pointer-events: none;
+  background: linear-gradient(to top, var(--viz-canvas, var(--bg-canvas)), transparent);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-2);
+}
+@media (min-width: 768px) { .intro { padding: var(--space-5) var(--space-6) var(--space-3); } }
+@media (min-width: 1100px) {
+  .intro { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--space-6); }
+}
+.claim { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.live {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+@media (min-width: 1100px) { .liveBlock { flex-shrink: 0; width: 460px; } }
+/* Round 4: the counters count from the focus start, said once above them
+   ("Since 10 PM"), so each label stays one line on a phone. */
+.liveBlock { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.since {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 540;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  color: var(--text-3);
+  font-size: 14px;
+  text-align: center;
+}
+.loadingLine {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  animation: heroPulse 1.6s var(--ease-in-out-strong) infinite;
+}
+@keyframes heroPulse { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .loadingLine { animation: none; } }
+
+.overlay {
+  position: relative;
+  padding: var(--space-3) var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+@media (min-width: 768px) { .overlay { padding: var(--space-3) var(--space-6) var(--space-6); } }
+
+.readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: 0 var(--space-4) var(--space-2);
+}
+@media (min-width: 768px) { .readout { padding: 0 var(--space-6) var(--space-3); } }
+.kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 540;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.clock {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px var(--space-2);
+  min-width: 0;
+  color: var(--accent-text);
+}
+.clock svg { align-self: center; }
+.clockTime {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-size: 20px;
+  font-weight: 540;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+}
+.clockDay { font-size: 12px; color: var(--text-3); }
+.clockTime, .clockDay { white-space: nowrap; }
+
+.headline {
+  margin: 0;
+  font-size: clamp(28px, 7vw, 46px);
+  line-height: 1.04;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+  max-width: 22ch;
+}
+@media (max-width: 767px) { .headline { font-size: clamp(26px, 7.4vw, 32px); } }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  max-width: 820px;
+}
+@media (min-width: 768px) { .stats { grid-template-columns: repeat(3, minmax(0, 220px)); } }
+
+.stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.statValue {
+  font-size: 24px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+/* The counters that tick with the replay read brighter than the day's totals. */
+.stat[data-live] .statValue { color: var(--text-1); font-size: 26px; }
+@media (min-width: 1100px) { .stat[data-live] .statValue { font-size: 30px; } }
+.stat[data-live] .statLabel::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--state-working);
+  vertical-align: 1px;
+}
+.statLabel {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.3;
+}
+
+.controls { display: flex; flex-shrink: 0; align-items: center; gap: var(--space-2); }
+.hint { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text-3); max-width: 70ch; }
+/* A phone shows the two controls as 44 px icons (each keeps its name as
+   aria-label and title), so the clock and both fit on one row. */
+.btnLabel { white-space: nowrap; }
+@media (max-width: 767px) {
+  .btnLabel { display: none; }
+  .btn { padding: 0; width: 44px; }
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: color-mix(in oklch, var(--surface-1) 82%, transparent);
+  color: var(--text-1);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out-strong);
+}
+.btn:hover { background: var(--surface-3); }
+.btn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Round 4: the stage's frame sets data-tod on the clock (one clock, no React
+   state per minute), so the icon follows the same instant as the text. */
+.clock[data-tod='night'] .sun, .clock[data-tod='day'] .moon { display: none; }
+
+/* ── Tree-grows (2026-10-06): the agent tree on the first screen ───────────
+   Desktop: the hero's right column, beside the clock, the stage and the
+   totals. iPad: beside the clock and the stage, under the full-width
+   headline. Phone: right under the replay stage (the first scroll), before
+   the totals and the legend, so a 0.9-screen scroll shows the whole drawing
+   above the tab bar (2026-10-06 review, MF-2). */
+.intro { grid-area: intro; }
+.readout { grid-area: readout; }
+.canvas { grid-area: canvas; }
+.overlay { grid-area: overlay; }
+.tree { grid-area: tree; }
+.hero[data-tree] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'intro' 'readout' 'canvas' 'tree' 'overlay';
+  grid-template-rows: auto auto auto auto auto;
+}
+@media (min-width: 768px) {
+  .hero[data-tree] {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 42%);
+    grid-template-areas: 'intro intro' 'readout readout' 'canvas tree' 'overlay overlay';
+    grid-template-rows: auto auto 1fr auto;
+  }
+}
+@media (min-width: 1100px) {
+  .hero[data-tree] {
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 37%, 520px);
+    grid-template-areas: 'intro intro' 'readout tree' 'canvas tree' 'overlay tree';
+    grid-template-rows: auto auto auto 1fr;
+  }
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+@media (min-width: 768px) {
+  .tree {
+    padding: 0 var(--space-5) var(--space-3) var(--space-3);
+    border-top: 0;
+    border-left: 1px solid var(--border-subtle);
+  }
+}
+@media (min-width: 1100px) { .tree { padding-bottom: var(--space-5); } }
+.treeHead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); padding-top: var(--space-1); }
+.treeMeta { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The drawing: square on a phone, the column's height beside the stage. */
+.treeStage { position: relative; flex: 1 1 auto; min-height: 300px; aspect-ratio: 1 / 1; }
+@media (min-width: 768px) { .treeStage { aspect-ratio: auto; min-height: 280px; } }
+.treeStage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.treeLoading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 13px; color: var(--text-3); }
+.treeNow {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--text-3);
+  opacity: 0;
+  transition: opacity var(--dur-micro) var(--ease-out-strong);
+  pointer-events: none;
+}
+.treeNow[data-on='true'] { opacity: 1; }
+.treeNowDot { width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--state-working); flex-shrink: 0; }
+/* 11 px: the design system's smallest text (the eyebrow), never under. */
+.treeNowLabel { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.treeNowName { color: var(--text-1); font-weight: 540; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.treeFoot { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text-3); }
+.treeLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 540;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.treeLink:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+@media (prefers-reduced-motion: reduce) { .treeNow { transition: none; } }

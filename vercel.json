@@ -75,6 +75,10 @@
     },
     {
       "source": "/showcase",
+      "destination": "/showcase-app/index.html"
+    },
+    {
+      "source": "/showcase-legacy",
       "destination": "/showcase.html"
     },
     {

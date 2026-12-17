@@ -1,0 +1,288 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   viz-surface.css — the scoped token layer for the five /viz surfaces.
+
+   SCOPING RULE, and why it matters: the NC6 cockpit is dark-first. `:root` in
+   globals.css IS the dark palette, and there is exactly one precedent for a
+   light variant — `:root[data-theme='light'] .cbc` at globals.css:788. We
+   follow that precedent exactly: a scoped `.viz-surface` class defines the
+   dark base, and an explicit `[data-theme='light']` override redefines only
+   the tokens. We do NOT redefine :root, and we deliberately do NOT react to
+   `prefers-color-scheme` — the surrounding shell (sidebar, tab bar, chrome)
+   would stay dark and the page would look torn in half.
+
+   ── WHAT LIGHT ACTUALLY IS HERE. READ THIS BEFORE SHIPPING A THEME TOGGLE ──
+   Light is a scoped CANVAS capability with NO SHELL COUNTERPART, and it is
+   dormant. Two facts, both measured 2026-09-06 in Chromium:
+
+     1. Nothing in NC6 ever sets `data-theme`. Grep the tree: the attribute is
+        only ever READ (src/lib/viz/palette.ts) or matched in a selector (this
+        file, and `.cbc` in globals.css). There is no theme toggle, no
+        persisted preference, no server-rendered attribute. So the override
+        below never fires in the product as it ships.
+     2. Forcing `document.documentElement.dataset.theme = 'light'` by hand
+        does NOT produce a light cockpit. It produces a TORN one: the
+        `.viz-surface` region flips to the warm off-white below while the
+        shell around it stays near-black, because globals.css has no
+        `:root[data-theme='light']` block for --bg-canvas / --surface-* /
+        --text-* / --border-*. Body computed background is byte-identical in
+        both states — lab(3.36 0.509 1.109). Cream canvas, black sidebar,
+        black status bar.
+
+   That is not a bug in this file; it is the absent half of a feature nobody
+   has asked for yet. A cockpit-wide light theme is a whole-product design
+   decision (every route, not just /viz) and belongs to JD, so we do not
+   invent one here as a side effect of a data-viz surface.
+
+   The precondition for enabling light, in order:
+     a. Add a `:root[data-theme='light']` block to globals.css defining the
+        Warm Graphite shell tokens (--bg-canvas, --bg-sunken, --surface-1..4,
+        --text-1..4, --border-*, --accent*, --state-*, --tint-*, --shadow-*).
+     b. Audit the ~47 components that hardcode white/black outside the token
+        system (scrims like `bg-black/60`, literal `rgba(255,255,255,...)`).
+     c. Ship the toggle that writes the attribute.
+   The block below then needs no change — it flips WITH the shell, which is
+   why the trigger is deliberately the same `data-theme='light'` attribute
+   rather than a viz-private opt-in. Until (a) lands, treat any screenshot
+   taken with the attribute forced on as an instrumentation artifact, not as
+   a light mode.
+
+   Everything here maps back to an existing Warm Graphite token. No new colour
+   is invented; the --viz-* layer exists purely so Canvas 2D can resolve these
+   through getComputedStyle (see src/lib/viz/palette.ts) — a canvas cannot read
+   `var(--accent)` directly.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.viz-surface {
+  /* ground + panels */
+  --viz-canvas: var(--bg-canvas);
+  --viz-surface: var(--surface-1);
+  --viz-surface-2: var(--surface-2);
+
+  /* ink ramp — resting nodes and edges live at ink-4, "dim by default".
+     ink-4 is for GRAPHICS only: as text it measures 2.3:1 on the canvas and
+     fails WCAG AA (axe, /viz, 2026-10-01). Text uses ink-3 or brighter;
+     src/lib/viz/__tests__/ink-text-contrast.test.ts holds that line. */
+  --viz-ink-1: rgba(255, 255, 255, 0.93);
+  --viz-ink-2: rgba(255, 255, 255, 0.66);
+  --viz-ink-3: rgba(255, 255, 255, 0.5); /* mirrors --text-3 (FIX-24: 0.45 failed AA) */
+  --viz-ink-4: rgba(255, 255, 255, 0.26);
+
+  /* hairlines */
+  --viz-line: rgba(255, 255, 255, 0.07);
+  --viz-line-hover: rgba(255, 255, 255, 0.1);
+
+  /* the ONE hero accent — spent only on the SELECTED element's halo,
+     never on status (status has its own non-brand hues below) */
+  --viz-accent: var(--accent);
+
+  /* state hues, all off the brand hue 70 */
+  --viz-working: var(--state-working);
+  --viz-ready: var(--state-ready);
+  --viz-attention: var(--state-attention);
+  --viz-error: var(--state-error);
+
+  /* additive glow multiplier — full strength on the dark ground */
+  --viz-glow-alpha: 1;
+
+  background: var(--viz-canvas);
+  color: var(--viz-ink-1);
+}
+
+/* DORMANT — see "WHAT LIGHT ACTUALLY IS HERE" in the header. Nothing sets
+   data-theme in NC6 today, and the shell has no light counterpart, so forcing
+   this on by hand yields a torn page (light canvas, dark shell), not a light
+   mode. The values below are verified legible on their own ground; they are
+   staged for the day globals.css grows a :root[data-theme='light'] block. */
+:root[data-theme='light'] .viz-surface {
+  --viz-canvas: #f4f1ec;
+  --viz-surface: #fbfaf7;
+  --viz-surface-2: #f0ece5;
+
+  --viz-ink-1: rgba(20, 16, 10, 0.92);
+  --viz-ink-2: rgba(20, 16, 10, 0.66);
+  /* FIX-24: 0.45 measured 2.95-3.02:1 on these three grounds (the 'verified
+     legible' note above was wrong for ink-3); 0.6 is 4.70-4.89:1. */
+  --viz-ink-3: rgba(20, 16, 10, 0.6);
+  --viz-ink-4: rgba(20, 16, 10, 0.28);
+
+  --viz-line: rgba(20, 16, 10, 0.1);
+  --viz-line-hover: rgba(20, 16, 10, 0.16);
+
+  --viz-accent: oklch(62% 0.16 70);
+  --viz-working: oklch(52% 0.09 230);
+  --viz-ready: oklch(50% 0.13 150);
+  --viz-attention: oklch(58% 0.16 55);
+  --viz-error: oklch(50% 0.17 27);
+
+  /* additive glow on a light ground must be restrained or it washes text */
+  --viz-glow-alpha: 0.55;
+}
+
+/* ── Canvas host ──────────────────────────────────────────────────────────
+   Every canvas lives in one of these. `min-width: 0` is what stops a canvas
+   from forcing its flex parent wider than the viewport, which is how a page
+   body ends up scrolling horizontally. */
+.viz-canvas-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.viz-canvas-wrap > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ── Legend chips ─────────────────────────────────────────────────────────
+   Bottom-left over the canvas, at ink-3. Never a boxed card. */
+.viz-legend {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.viz-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border: 1px solid var(--viz-line);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--viz-canvas) 72%, transparent);
+  color: var(--viz-ink-3);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.viz-legend-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+
+/* ── Chrome bits shared by the five surfaces ─────────────────────────────── */
+
+.viz-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--viz-line);
+  background: var(--viz-canvas);
+}
+
+/* The title block holds a floor so a long control row can never squeeze it to
+   zero width (heartbeat runs 24 pills). It still grows into the free space when
+   there is any; it just stops shrinking at 15rem, past which the control
+   cluster wraps into a second pill row instead. `min()` keeps the floor honest
+   below 320px. */
+.viz-title-block {
+  flex: 1 1 18rem;
+  min-width: min(15rem, 100%);
+}
+
+.viz-title {
+  font-size: 18px;
+  font-weight: 540;
+  letter-spacing: -0.01em;
+  color: var(--viz-ink-1);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viz-subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--viz-ink-3);
+  font-variant-numeric: tabular-nums slashed-zero;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.viz-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid var(--viz-line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--viz-ink-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums slashed-zero;
+  transition: color var(--dur-micro) var(--ease-out-strong),
+    border-color var(--dur-micro) var(--ease-out-strong);
+}
+
+.viz-pill:hover {
+  color: var(--viz-ink-2);
+  border-color: var(--viz-line-hover);
+}
+
+.viz-pill[data-active='true'] {
+  color: var(--viz-ink-1);
+  border-color: var(--viz-line-hover);
+  background: var(--viz-surface-2);
+}
+
+.viz-inspector {
+  border-left: 1px solid var(--viz-line);
+  background: var(--viz-surface);
+  color: var(--viz-ink-2);
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+@media (max-width: 767px) {
+  .viz-inspector {
+    border-left: none;
+    border-top: 1px solid var(--viz-line);
+  }
+}
+
+.viz-kv {
+  display: grid;
+  grid-template-columns: minmax(0, 88px) minmax(0, 1fr);
+  gap: 4px var(--space-3);
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.viz-kv-key {
+  /* text: ink-3, never ink-4 (2.3:1 — NC6-D10) */
+  color: var(--viz-ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 9.5px;
+}
+
+.viz-kv-val {
+  color: var(--viz-ink-1);
+  overflow-wrap: anywhere;
+}
