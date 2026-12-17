@@ -136,7 +136,15 @@ export function HeroReplay({
   const stage = useMemo(() => (view ? buildStage(view, { byRole: recruiter }) : null), [view, recruiter]);
   const clockRef = useRef<StageClock>({ x: 0, playing: false });
   const [playing, setPlaying] = useState(false);
-  const [readout, setReadout] = useState({ sessions: 0, agents: 0, tools: 0 });
+  // Seeded from the stage's own opening position (near the end of the
+  // focus window, or the still frame under reduced motion), never from
+  // zero: a first paint — or a crawler that never runs the effects below —
+  // must not read "0 sessions, 0 agents active, 0 tool calls".
+  const [readout, setReadout] = useState(() => {
+    if (!stage) return { sessions: 0, agents: 0, tools: 0 };
+    const x0 = reduced ? stage.stillX : stage.openX;
+    return stageCounts(stage, tAt(stage, x0), stage.focusT0);
+  });
   // The instant the stage last DREW, and the readout's text nodes, which the
   // stage's frame writes directly (one clock: heroClock of that instant).
   const drawnT = useRef<number | null>(null);
@@ -178,7 +186,11 @@ export function HeroReplay({
     if (!stage) return;
     const read = () => {
       const t = drawnT.current ?? tAt(stage, clockRef.current.x);
-      const c = stageCounts(stage, t, stage.focusT0);
+      // During the loop's lead-in (before the focus window starts), counting
+      // from focusT0 would read as all zeros — the night's own totals are
+      // more honest AND never a flashed "0 sessions, 0 agents active, 0 tool
+      // calls" on a loop a recruiter happens to be watching.
+      const c = t < stage.focusT0 ? stageCounts(stage, stage.focusT1, stage.focusT0) : stageCounts(stage, t, stage.focusT0);
       setReadout((prev) => (prev.sessions === c.sessions && prev.agents === c.agents && prev.tools === c.tools ? prev : c));
     };
     read();
