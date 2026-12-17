@@ -252,11 +252,11 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
 #pulse-svg{display:block;width:100%;height:auto;overflow:visible}
 #pulse-svg rect.bar{fill:var(--muted);transition:fill .25s}
 #pulse-svg rect.bar.hit{fill:var(--blue)}
-#pulse-svg rect.bar.now{fill:var(--coral);stroke:#1A2236;stroke-width:1}
-#pulse-svg text.tick{font-family:var(--f-mono);font-size:9px;fill:var(--muted)}
+#pulse-svg rect.bar.now{fill:var(--coral);stroke:var(--ink);stroke-width:1}
 #pulse-svg line.head{stroke:var(--sun);stroke-width:2;opacity:0;transition:opacity .2s,x1 .36s linear,x2 .36s linear}
 #pulse-svg line.head.on{opacity:1}
-.reel-cap{min-height:44px;font-size:15px;color:var(--muted);display:flex;align-items:center}
+.ticks{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4px;font:500 13px/1 var(--f-mono);color:var(--muted)}
+.reel-cap{min-height:48px;font-size:15px;color:var(--muted);display:flex;align-items:center}
 .daystats{margin-top:4px}
 @media (prefers-reduced-motion:reduce){#pulse-svg line.head{transition:opacity .2s}}
 </style>
@@ -300,7 +300,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
  <div class="wrap sec-noon">
   <div class="sec-head">
    <div>
-    <div class="kicker">01 · The last 24 hours</div>
+    <div class="kicker">01 · One day in the logs</div>
     <h2 id="day-h">One full day, replayed: December 16</h2>
    </div>
    <span class="chip"><span class="dot"></span><span>From the logs · Dec 16</span></span>
@@ -313,15 +313,16 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
     <span class="hint">24 hours, about 9 seconds</span>
    </div>
    <div class="pulse">
-    <svg id="pulse-svg" viewBox="0 0 480 78" preserveAspectRatio="none" role="img" aria-label="Agents running at once, by hour: low 4 overnight, peak 19 at 06:00"></svg>
+    <svg id="pulse-svg" viewBox="0 0 480 64" preserveAspectRatio="none" role="img" aria-label="Agents running at once, by hour: low 4 overnight, peak 19 at 06:00"></svg>
+    <div class="ticks" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span></div>
    </div>
    <p class="reel-cap" id="reel-cap" aria-live="polite">How many agents were running at once, hour by hour. Low: 4. Peak: 19, at 06:00.</p>
   </div>
 
   <div class="stats daystats">
    <div class="stat"><b data-k="turns-y">8,430</b><span>agent turns, one day's total</span></div>
-   <div class="stat"><b data-k="peak-active">19</b><span>agents working at once, this day's peak</span></div>
-   <div class="stat"><b data-k="automations">336</b><span>background jobs on a schedule (66 are watchdogs)</span></div>
+   <div class="stat"><b data-k="peak-active">19</b><span>agents working at once, <span id="peak-label">this day's peak</span></span></div>
+   <div class="stat"><b data-k="automations-day">336</b><span>background jobs on a schedule (66 are watchdogs)</span></div>
    <div class="stat"><b data-k="tests-n">16,086</b><span>tests in the repo; the merge gate runs the ones a change touches</span></div>
   </div>
   <p class="fine">Pulled from the same inventory the system republishes at <a href="/api/metrics">/api/metrics</a>, plus a local per-hour activity log, counts only, baked in as a snapshot dated 2026-12-16. Five more dashboards like this one watch the same system: an agent-message graph, a cost map, a memory graph, a build history, and token usage. The one I've made public is <a href="/brain">/brain</a>, next.</p>
@@ -524,15 +525,14 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
   var h=Math.max(3,56*v/m);
   return '<rect class="bar" x="'+(i*bw+1).toFixed(1)+'" y="'+(62-h).toFixed(1)+'" width="'+(bw-2).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2"/>';
  }).join('');
- var ticks=[0,6,12,18].map(function(h){
-  return '<text class="tick" x="'+(h*bw+1).toFixed(1)+'" y="74">'+(h<10?'0':'')+h+':00</text>';
- }).join('');
- svg.innerHTML=bars+ticks+'<line class="head" id="head" x1="0" x2="0" y1="0" y2="64"/>';
+ svg.innerHTML=bars+'<line class="head" id="head" x1="0" x2="0" y1="0" y2="64"/>';
  var rbars=[].slice.call(svg.querySelectorAll('.bar'));
  var head=document.getElementById('head');
  var btn=document.getElementById('replay'), cap=document.getElementById('reel-cap');
  var peakEl=document.querySelector('.daystats [data-k="peak-active"]');
+ var peakLabel=document.getElementById('peak-label');
  var DEFAULT_CAP=cap?cap.textContent:'';
+ var DEFAULT_PEAK_LABEL=peakLabel?peakLabel.textContent:'';
  function fmt(v){return Math.round(v).toLocaleString('en-US')}
  function hh(i){return (i<10?'0':'')+i+':00'}
  var timer=null;
@@ -543,18 +543,23 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
  function resetBtn(){
   if(btn){btn.textContent='▶︎ Replay';btn.setAttribute('aria-pressed','false')}
  }
+ function restoreStatics(){
+  if(peakEl)peakEl.textContent='19';
+  if(peakLabel)peakLabel.textContent=DEFAULT_PEAK_LABEL;
+  if(cap){cap.setAttribute('aria-live','polite');cap.textContent=DEFAULT_CAP}
+ }
  if(btn){
   btn.addEventListener('click',function(){
    if(timer){
-    clearInterval(timer);timer=null;clearVisual();resetBtn();
-    if(peakEl)peakEl.textContent='19';
-    if(cap)cap.textContent=DEFAULT_CAP;
+    clearInterval(timer);timer=null;clearVisual();resetBtn();restoreStatics();
     return;
    }
    clearVisual();
    var i=0, runningMax=0;
    btn.textContent='■ Stop';btn.setAttribute('aria-pressed','true');
    if(head)head.classList.add('on');
+   if(cap)cap.setAttribute('aria-live','off');
+   if(peakLabel)peakLabel.textContent='peak so far';
    timer=setInterval(function(){
     runningMax=Math.max(runningMax,PULSE[i]);
     rbars.forEach(function(b,bi){b.classList.toggle('hit',bi<=i);b.classList.toggle('now',bi===i)});
@@ -564,9 +569,10 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
     i++;
     if(i>=n){
      clearInterval(timer);timer=null;resetBtn();
+     rbars.forEach(function(b){b.classList.remove('now')});
      if(head)head.classList.remove('on');
-     if(peakEl)peakEl.textContent='19';
-     if(cap)cap.textContent='Low: 4. Peak: 19, at 06:00. The whole day stays filled in above.';
+     restoreStatics();
+     cap.textContent='Low: 4. Peak: 19, at 06:00.';
     }
    },380);
   });
