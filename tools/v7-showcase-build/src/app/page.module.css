@@ -1,0 +1,49 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4, 16px) var(--space-4, 16px) var(--space-6, 48px);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  margin-bottom: var(--space-5, 32px);
+}
+
+.headRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  flex-wrap: wrap;
+}
+
+.kicker {
+  font-size: 13px;
+  color: var(--text-2, #888);
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--accent-subtle, rgba(100, 150, 255, 0.12));
+  color: var(--accent-text, inherit);
+  border: 1px solid var(--accent-border, transparent);
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.footLink {
+  text-align: center;
+  opacity: 0.6;
+  padding: 16px;
+}

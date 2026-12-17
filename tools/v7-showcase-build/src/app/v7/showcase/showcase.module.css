@@ -1,0 +1,287 @@
+/* /v7/showcase — Showcase (Window 9). Warm Graphite tokens only (src/app/globals.css). */
+
+.stack { display: flex; flex-direction: column; gap: 20px; }
+
+.headActions { display: inline-flex; align-items: center; gap: 8px; }
+.preview {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.toggle[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.toggle:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+/* Operator | Recruiter-safe: one segmented switch in the header. */
+.modeSwitch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-1);
+}
+.modeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.modeBtn[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+.modeBtn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 1px; }
+/* The switch sits in the header beside the title (round 3: on a phone its own
+   row pushed the hero's headline below the first screen). A phone shows the
+   two icons only (each button keeps its name as aria-label and title); the
+   Preview chip is iPad and up. */
+.modeLabel { white-space: nowrap; }
+@media (max-width: 767px) {
+  .modeLabel, .preview { display: none; }
+  .modeBtn { padding: 0; width: 44px; justify-content: center; }
+}
+/* Recruiter mode's badge: not a button. Holding it (UNLOCK_HOLD_MS) asks to
+   leave; the fill shows the hold, so a long-press is discoverable to JD and
+   inert to anyone tapping around. */
+.lock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.lock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-subtle);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.lock[data-holding]::before { transform: scaleX(1); transition: transform 1.5s linear; }
+.lock > * { position: relative; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Round 4: on a phone the four strongest counts lead and the rest open from
+   one row, so the deck starts on the second screen. iPad and up show all. */
+.statBlock { display: flex; flex-direction: column; gap: 8px; }
+.moreStats {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 540;
+  cursor: pointer;
+}
+.moreStats:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .statBlock:not([data-open]) [data-extra] { display: none; }
+}
+@media (min-width: 768px) { .moreStats { display: none; } }
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+.statValue {
+  color: var(--text-1);
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.statLabel { color: var(--text-2); font-size: 13px; line-height: 1.3; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+.cardTitle { margin: 0; color: var(--text-1); font-size: 15px; font-weight: 650; }
+.note { margin: 0; color: var(--text-3); font-size: 13px; line-height: 1.45; }
+.body { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 64px;
+}
+/* The usage card's bars take the card's spare height (round 3: the deck
+   stretches cards to the tallest, and a 64 px strip left half a card empty). */
+.fillStack { flex: 1 1 auto; }
+.barsGrow { flex: 1 1 auto; height: auto; min-height: 64px; }
+.bar {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+.linkCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-1);
+  text-decoration: none;
+}
+.linkCard:hover { background: var(--surface-3); }
+.linkCard:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 1px; }
+.linkLabel { font-weight: 600; font-size: 14px; }
+.linkBlurb { color: var(--text-3); font-size: 12px; line-height: 1.35; }
+
+.decks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+}
+.deckTitle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent-text); font-weight: 600; font-size: 14px; text-decoration: none; overflow-wrap: anywhere; }
+.deckTitle:hover { text-decoration: underline; }
+.deckMeta { color: var(--text-3); font-size: 12px; line-height: 1.4; }
+.deckWarn { color: var(--state-attention); font-size: 12px; }
+.deckState { font-size: 12px; color: var(--text-2); }
+.code {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-2, rgba(127, 127, 127, 0.12));
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.deckState[data-ok='true'] { color: var(--state-ready); }
+.deckHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.deckHead .deckTitle { min-height: 36px; }
+.deckChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 540;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.deckChip::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--state-idle); }
+.deckChip[data-tone='ready']::before { background: var(--state-ready); }
+.deckChip[data-tone='attention']::before { background: var(--state-attention); }
+.deckChip[data-tone='error']::before { background: var(--state-error); }
+.deckDetails { font-size: 12px; }
+.deckSummary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--text-3);
+  font-size: 12px;
+  cursor: pointer;
+}
+.deckSummary:hover { color: var(--text-1); }
+.deckSummary:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; border-radius: 4px; }
+.deckBody { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
+
+.plans { display: flex; flex-wrap: wrap; gap: 8px; }
+.plan {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.recruiterFoot { color: var(--text-3); font-size: 12px; text-align: center; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* A phone turned sideways: the galaxy leads, full width. */
+  .stat { padding: 10px; }
+  .statValue { font-size: 22px; }
+}

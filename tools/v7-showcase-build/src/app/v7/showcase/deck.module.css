@@ -1,0 +1,233 @@
+/* Showcase card deck: swipe on a phone, grid on iPad and desktop.
+   Warm Graphite tokens only. */
+
+.deckWrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pagerHint { font-size: 12px; color: var(--text-3); }
+.pageBtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.pageBtn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+/* Phone: a horizontal, snap-scrolling deck that bleeds to the screen edges.
+   The deck scrolls INSIDE itself, so the page never scrolls sideways. */
+.deck {
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  max-width: 100vw;
+}
+.deck::-webkit-scrollbar { display: none; }
+
+.card {
+  flex: 0 0 calc(100vw - 48px);
+  max-width: calc(100vw - 48px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+}
+
+.cardHead { display: flex; align-items: flex-start; gap: 10px; }
+.cardTitles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cardTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+}
+.cardMeta { font-size: 12px; color: var(--text-3); overflow-wrap: anywhere; }
+.open, .close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.open:focus-visible, .close:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+/* A labelled secondary action in a card header ("See the entire org"). */
+.action {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.action:hover { background: var(--surface-3); }
+.action:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+/* The visual GROWS to fill its card (round 3). The deck stretches every card
+   to the tallest one in it (a flex row on a phone, a grid row above), and a
+   fixed-height visual left the bottom 25-35% of the shorter cards empty. The
+   heights below are the BASE size (flex-basis auto reads them); the visual
+   grows from there and, being overflow: hidden, never grows to its content
+   (the phone tree's outline is far taller than any card). Canvases and lists
+   fill whatever box they get. */
+.visual {
+  position: relative;
+  flex: 1 0 auto;
+  height: 320px;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+.card[data-tall] .visual { height: 380px; }
+/* On a phone the in-card visual is a preview: a see-through button covers it,
+   so a swipe moves the deck and a tap opens the visual full screen. */
+.tapOpen {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.tapOpen:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+@media (min-width: 768px) { .tapOpen { display: none; } }
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 50% 50%, color-mix(in oklch, var(--accent) 6%, transparent), transparent 70%),
+    var(--bg-canvas);
+}
+
+/* A visual that has not drawn yet: a neutral shimmer skeleton, no words
+   (round 4). Bars at a few heights read as "a chart is coming". */
+.loading {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+.shimmer {
+  position: absolute;
+  inset: 18% 10% 16%;
+  display: flex;
+  align-items: flex-end;
+  gap: 6%;
+}
+.shimmer span {
+  flex: 1;
+  border-radius: var(--radius-sm) var(--radius-sm) 2px 2px;
+  background: var(--surface-2);
+}
+.shimmer span:nth-child(1) { height: 42%; }
+.shimmer span:nth-child(2) { height: 68%; }
+.shimmer span:nth-child(3) { height: 54%; }
+.shimmer span:nth-child(4) { height: 86%; }
+.shimmer span:nth-child(5) { height: 60%; }
+.shimmer span:nth-child(6) { height: 74%; }
+.loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, color-mix(in oklch, var(--text-1) 6%, transparent) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: showShimmer 1.6s var(--ease-in-out-strong) infinite;
+}
+@keyframes showShimmer { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .loading::after { animation: none; display: none; } }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.note { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text-3); }
+
+/* iPad and up: a grid. Wide cards span both columns. */
+@media (min-width: 768px) {
+  .pager { display: none; }
+  .deck {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    max-width: none;
+  }
+  .card { max-width: none; padding: 16px; }
+  .card[data-wide] { grid-column: span 2; }
+  .visual { height: 360px; }
+  .card[data-tall] .visual { height: 460px; }
+  .card[data-wide][data-tall] .visual { height: 520px; }
+  /* The org chart reflows to the width: from iPad up it is never clipped. */
+  .card[data-fit] .visual,
+  .card[data-fit][data-tall] .visual,
+  .card[data-wide][data-tall][data-fit] .visual { height: auto; min-height: 360px; overflow: visible; }
+}
+
+/* Full screen. */
+.full {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-canvas);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.fullHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-micro);
+}
+.fullHead .cardTitle { flex-shrink: 0; }
+.fullHead .cardMeta { flex: 1; min-width: 0; }
+.fullBody { position: relative; flex: 1; min-height: 0; min-width: 0; overflow: auto; }
+
+.plain { flex: 1 0 auto; display: flex; flex-direction: column; min-width: 0; max-height: 420px; overflow: auto; }
+@media (min-width: 768px) { .plain { max-height: none; } }
+.noteLink { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+.noteLink:hover { text-decoration: underline; }

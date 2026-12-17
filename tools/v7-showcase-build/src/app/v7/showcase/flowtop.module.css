@@ -1,0 +1,57 @@
+/* The Showcase tool flow as a ranked list. Warm Graphite tokens only; nothing
+   under 12 px. */
+
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+}
+.toolName { font-size: 13px; font-weight: 540; color: var(--text-1); }
+.toolCount { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.toolErr { font-family: var(--font-mono); font-size: 12px; color: var(--state-error); }
+.caption { margin: var(--space-1) 0 0; font-size: 12px; color: var(--text-3); }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-2);
+  row-gap: 5px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-micro);
+}
+.rank { grid-row: 1 / span 2; align-self: start; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.path { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 540; color: var(--text-1); }
+.arrow { flex-shrink: 0; color: var(--text-3); }
+.count { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.share { color: var(--text-3); }
+.bar {
+  grid-column: 2 / span 2;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to right, color-mix(in oklch, var(--state-working) 45%, transparent), var(--state-working));
+}

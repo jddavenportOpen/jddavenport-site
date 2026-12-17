@@ -1,0 +1,549 @@
+/* The Showcase agent tree: an org chart (wide, and the phone's full screen) or
+   a picture (the phone card preview).
+   Warm Graphite tokens only; weights on the 440/540/640 ramp; nothing under
+   12 px except the mono eyebrow (11 px, the system's own primitive). */
+
+.wrap { position: relative; min-width: 0; padding: var(--space-3); }
+
+/* ── status dots ───────────────────────────────────────────────────────── */
+.dot {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background: var(--state-idle);
+}
+/* Active: green with a ring (and a pulse); a still frame still tells it
+   from "ran today" (round 5: both were the same green dot). */
+.dot[data-status='active'] {
+  background: var(--state-ready);
+  outline: 1.5px solid color-mix(in oklch, var(--state-ready) 55%, transparent);
+  outline-offset: 1.5px;
+  box-shadow: 0 0 0 0 color-mix(in oklch, var(--state-ready) 55%, transparent);
+  animation: orgPulse 2.4s var(--ease-out-strong) infinite;
+}
+.dot[data-status='stale'] { background: var(--state-attention); }
+.dot[data-status='error'] { background: var(--state-error); }
+/* Ran a session in the last 24 hours: the working blue, a step quieter, no
+   ring, no pulse (round 5: it was the same green as Active). */
+.dot[data-status='ran'] { background: color-mix(in oklch, var(--state-working) 82%, transparent); }
+/* No heartbeat and no run today: a small dim dot, never a hollow ring (the
+   ring read as broken, and it was most of the marks on the card). */
+.dot[data-status='quiet'] {
+  background: color-mix(in oklch, var(--text-3) 55%, transparent);
+  transform: scale(0.72);
+}
+@keyframes orgPulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--state-ready) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--state-ready) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .dot[data-status='active'] { animation: none; } }
+/* Off: JD turned it off. A hollow ring, no fill (/v7/org SPEC §4). */
+.dot[data-status='off'] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--state-idle); }
+/* Ran this week: a blue ring around a blue centre (M1: it differed from On
+   demand only by size, and a faded fill read as Ran today at 8 px). A ring
+   with a centre is neither the solid Ran today dot nor the empty Off ring. */
+.dot[data-status='idle'] {
+  background: radial-gradient(circle, var(--state-working) 0 30%, transparent 34%);
+  box-shadow: inset 0 0 0 1.5px var(--state-working);
+}
+/* The run ledger is dark: no run colour at all, a dashed ring (M2). */
+.dot[data-status='unknown'] { background: transparent; outline: 1.5px dashed var(--text-3); outline-offset: -1.5px; }
+/* /v7/org is calm: no looping animation; its one moment is the run pulse. */
+.wrap[data-calm] .dot[data-status='active'] { animation: none; }
+
+/* ── the run pulse (/v7/org SPEC §9): one ring per run, never a loop ────── */
+.dotWrap { position: relative; display: inline-flex; flex-shrink: 0; }
+.pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--state-working);
+  opacity: 0;
+  pointer-events: none;
+  animation: orgRunPulse var(--dur-pulse, 1200ms) var(--ease-out-strong) 1 both;
+}
+@keyframes orgRunPulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; display: none; } }
+
+/* ── toolbar ───────────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+.toolBtn {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out-strong);
+}
+.toolBtn:hover { background: var(--surface-3); color: var(--text-1); }
+.legend { display: inline-flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: 12px; color: var(--text-3); }
+.legendItem { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* ── the chart ─────────────────────────────────────────────────────────── */
+/* The wires (OrgChart useWires + org-chart.combPath) are one SVG path under
+   the nodes; the bands keep a left margin for the spine. */
+.chart { position: relative; display: flex; flex-direction: column; gap: var(--space-4); }
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  /* Above the tiles: an open tile's team comb is drawn inside the tile, whose
+     opaque background would hide it. The wires only run through gaps and stop
+     at an edge, so they never cross a label. */
+  z-index: 2;
+}
+.wires path { fill: none; stroke: var(--border-strong); stroke-width: 1; }
+.apex { display: flex; flex-direction: column; align-items: center; }
+.orchRow { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+.stem { display: block; width: 1px; height: var(--space-4); background: var(--border-strong); }
+.apexNode {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out-strong), border-color var(--dur-micro) var(--ease-out-strong);
+}
+.apexNode[data-orch] { border-color: var(--border-strong); background: var(--surface-3); }
+.apexNode:hover, .apexNode[data-selected] { background: var(--surface-4); }
+.apexLabel { font-size: 14px; font-weight: 640; letter-spacing: -0.01em; }
+/* Prose in the sans face; only the number is telemetry (mono, tabular). */
+.apexMeta { font-family: var(--font-sans); font-size: 12px; font-weight: 440; color: var(--text-3); }
+.apexNum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.band { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding-left: var(--space-5); }
+.band[data-mcps] { padding-left: 0; margin-top: var(--space-2); }
+.bandHead { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 540;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.bandCount { font-size: 12px; font-weight: 440; color: var(--text-3); }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
+  grid-auto-flow: row dense;
+  /* Room above each row for its bus and the drop into each tile (the comb's
+     elbow sits 8 px under its parent: combPath gap 16). */
+  gap: var(--space-4) var(--space-2);
+  padding-top: var(--space-2);
+}
+/* The phone's full screen: the same chart, two columns of tiles. */
+.chart[data-narrow] .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chart[data-narrow] .band { padding-left: 16px; }
+/* Two lines for a long area name in a half-width tile ("Executive
+   assistant"), never an ellipsis. */
+.chart[data-narrow] .tileLabel { white-space: normal; overflow-wrap: break-word; line-height: 1.25; }
+.chart[data-narrow] .team { grid-template-columns: minmax(0, 1fr); padding-left: var(--space-5); }
+.wrap[data-narrow] { padding: var(--space-2) var(--space-3) var(--space-6); }
+.tile {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  transition: border-color var(--dur-micro) var(--ease-out-strong), background-color var(--dur-micro) var(--ease-out-strong);
+}
+.tile[data-open] { grid-column: 1 / -1; background: var(--surface-1); border-color: var(--border-default); }
+/* /v7/org (nothing folded, every team open): open tiles stay in the grid and
+   list their team in one column, so the whole org reads as columns of teams
+   instead of one full-width row per area. */
+.chart[data-every] .tiles { grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); align-items: start; }
+.chart[data-every] .tile[data-open] { grid-column: auto; }
+.chart[data-every] .team { grid-template-columns: minmax(0, 1fr); }
+/* Phone (ORG-4): two columns of open teams. A member's name wraps onto a
+   second line instead of an ellipsis ("Chief of ..." was why this was one
+   column), and the team's indent and chip padding give the name the room. */
+/* r4: two columns only where a column holds a member's longest word. The
+   phone's 318 px of tiles holds two (155 px each); the iPad with the card
+   docked (282 px) gets one, where two broke "Marketpla / ce Scout" mid-word. */
+.chart[data-every][data-narrow] .tiles { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--space-4) var(--space-2); }
+.chart[data-every][data-narrow] .team { padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); gap: var(--space-2); }
+/* r4: 4 px between dot, name and count (not 8) gives the name 12 px more on
+   the phone, so "(AI Engagement)" wraps between words, never "Engagemen / t)". */
+.chart[data-every][data-narrow] .team .chip { align-self: stretch; justify-content: flex-start; text-align: left; gap: var(--space-1); padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); }
+.chart[data-every][data-narrow] .team .chipLabel { white-space: normal; overflow-wrap: break-word; line-height: 1.25; }
+.chart[data-every][data-narrow] .subTeam { margin-left: var(--space-1); padding-left: var(--space-2); }
+.chart[data-every] .tileBtn { min-height: 0; }
+.tileLine { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.tile[data-lit], .chip[data-lit] { border-color: var(--accent-border); }
+.tile[data-selected] { border-color: var(--border-strong); }
+.tileBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tileBtn:hover { background: var(--surface-3); }
+.tileTop { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.tileLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--text-1);
+}
+.tileCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.caret { transition: transform var(--dur-base) var(--ease-out-strong); }
+.tile[data-open] .caret { transform: rotate(90deg); }
+.teamDots { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.leadDot { display: inline-flex; margin-right: 4px; }
+.dotMore { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); line-height: 1; margin-left: 2px; white-space: nowrap; }
+/* "84 runs, 24 h": never broken inside the figure (round 4 orphan wraps).
+   The count is text-2: the dot carries the tone. Green only when the tile's
+   own tone is "Running now" ([data-active]); a team that merely ran today
+   ([data-ran]) is not painted green beside a grey or orange dot (MF-3). */
+.tileMeta { font-size: 12px; font-weight: 540; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tileMeta[data-quiet] { font-weight: 440; color: var(--text-3); }
+.tile[data-active] .tileMeta:not([data-quiet]) { color: var(--state-ready); }
+.tile[data-active] { border-color: color-mix(in oklch, var(--state-ready) 28%, var(--border-subtle)); }
+
+.team {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px var(--space-2);
+  border-top: 1px solid var(--border-micro);
+}
+.member { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.member > .chip { align-self: flex-start; }
+.subTeam {
+  list-style: none;
+  margin: 0 0 0 var(--space-3);
+  padding: 0 0 0 var(--space-3);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* Round 6: the busiest direct reports, wired to the orchestrator. Room above
+   each row for its bus and the drop into each chip, as over the tiles. */
+.busyChips { row-gap: var(--space-4); padding-top: var(--space-2); }
+/* Round 6: the areas with no run in 24 h, one compact row under the tiles. */
+.quietAreas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-1); }
+.quietAreas > .eyebrow { margin-right: var(--space-1); }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out-strong), border-color var(--dur-micro) var(--ease-out-strong);
+}
+.chip:hover, .chip[data-selected] { background: var(--surface-3); }
+/* A direct report with a team of its own (LinkedIn Agent): its team rides
+   beside it behind a hairline. It is not an area, so not an Areas tile (r4). */
+.chipTeam { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); max-width: 100%; min-width: 0; }
+.chipTeamKids { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; padding-left: var(--space-2); border-left: 1px solid var(--border-subtle); }
+.chipLabel { font-size: 13px; font-weight: 440; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chipMeta { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+/* /v7/org: search matches are outlined; Overview density draws a team as a
+   row of dot buttons (names in their labels, never shrunk under 11 px). */
+.chip[data-match], .apexNode[data-match], .tileBtn[data-match], .dotBtn[data-match] {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.memberDots { display: flex; flex-wrap: wrap; gap: 0; padding: 0 var(--space-2) var(--space-2); }
+.dotBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out-strong);
+}
+.dotBtn:hover, .dotBtn[data-selected] { background: var(--surface-4); }
+.chip[data-selected], .tileBtn[data-selected] { background: var(--surface-4); border-color: var(--border-strong); }
+.apexNode:focus-visible, .tileBtn:focus-visible, .chip:focus-visible, .toolBtn:focus-visible,
+.iconBtn:focus-visible, .dotBtn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .chip, .toolBtn { min-height: 44px; }
+}
+
+/* A tile that is a picture, not a control (recruiter mode's personal areas). */
+.tileBtnStatic {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 64px;
+  padding: var(--space-2) var(--space-3);
+}
+.tile[data-personal] { border-style: dashed; background: transparent; }
+
+/* ── the phone card's picture of the org ───────────────────────────────── */
+.summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+/* The phone card preview fills the card's visual exactly (the visual clips
+   it): the picture takes the room and fades out at its foot, and the tap hint
+   has its OWN row under it, so it never covers a tile (round 4). */
+.wrap[data-preview] { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; padding: 0; }
+/* Round 5: no fade. fitPicture draws only whole rows, so the picture has a
+   clean end and the tap hint sits under it, never over a tile. */
+.wrap[data-preview] .summary {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 0;
+}
+.previewHint {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-1) 0 var(--space-3);
+}
+.previewHint span {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 540;
+  color: var(--text-2);
+}
+.sumApex { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.sumChain { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.sumArrow { color: var(--text-3); flex-shrink: 0; }
+.sumNode {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: var(--surface-2);
+  min-width: 0;
+}
+.sumNode[data-orch] { border-color: var(--border-strong); background: var(--surface-3); }
+.sumNodeLabel { font-size: 13px; font-weight: 640; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sumHead { display: flex; align-items: baseline; gap: var(--space-2); margin-top: var(--space-1); }
+.sumGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3) var(--space-2); padding: var(--space-2) 0 0 var(--space-4); }
+.sumBusy { display: flex; flex-direction: column; gap: var(--space-2); }
+.sumSoloLine { display: flex; align-items: baseline; gap: var(--space-2); padding-left: 16px; margin-top: var(--space-1); }
+.sumChips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sumChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 540;
+  cursor: pointer;
+}
+.sumChip:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+@media (pointer: coarse) { .sumChip { min-height: 44px; } }
+.sumTile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sumTile[data-personal] { border-style: dashed; background: transparent; cursor: default; }
+.sumTile { cursor: default; }
+.sumTop { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.sumLabel {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  line-height: 1.25;
+  font-size: 12px;
+  font-weight: 540;
+  color: var(--text-1);
+}
+.sumMeta { font-size: 12px; font-weight: 540; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sumTile[data-active] .sumMeta { color: var(--state-ready); }
+.sumTile[data-personal] .sumMeta { font-weight: 440; color: var(--text-3); white-space: normal; }
+.sumTile:not([data-ran]):not([data-personal]) .sumMeta { font-weight: 440; color: var(--text-3); }
+.sumTile[data-active] { border-color: color-mix(in oklch, var(--state-ready) 28%, var(--border-subtle)); }
+.sumTile .dotMore { font-size: 11px; }
+.sumChip[data-busy] { cursor: default; }
+/* The preview is a picture (inert; the card's tap layer opens the chart), so
+   its chips need no 44 px touch height: compact, so the area tiles show too. */
+.wrap[data-preview] .sumChip { min-height: 26px; padding: 0 8px; font-size: 12px; }
+.summary .legend { margin: 0; }
+
+/* ── the node card ─────────────────────────────────────────────────────── */
+.details {
+  /* Wide: placed under its node by NodeDetails, clamped inside the chart
+     (round 4: fixed to the viewport corner it was clipped by the card). */
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  z-index: 90;
+  width: min(340px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-default);
+  background: var(--surface-3);
+  box-shadow: var(--shadow-popover);
+}
+.details[data-placed] { visibility: visible; }
+.details[data-sheet] {
+  position: fixed;
+  visibility: visible;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-height: 72dvh;
+  overflow-y: auto;
+  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom: 0;
+}
+/* Behind the phone sheet: the rest of the tree dims and a tap closes it, so
+   nothing shows under or beside the sheet. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  background: color-mix(in oklch, var(--bg-canvas) 72%, transparent);
+}
+.detailsHead { display: flex; align-items: center; gap: var(--space-2); }
+.detailsTitle { flex: 1; min-width: 0; font-size: 15px; font-weight: 640; color: var(--text-1); overflow-wrap: anywhere; }
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-3)) calc(-1 * var(--space-2)) 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.iconBtn:hover { background: var(--surface-4); }
+.kv { margin: 0; display: grid; gap: 4px; }
+.kvRow { display: grid; grid-template-columns: 112px 1fr; gap: var(--space-2); font-size: 13px; }
+.kvRow dt { color: var(--text-3); }
+.kvRow dd { margin: 0; color: var(--text-1); overflow-wrap: anywhere; }
+.detailsBody { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+
+/* /v7/org Overview density: tighter bands, so the whole org fits one
+   1920 x 1080 screen (SPEC §14). Text sizes never change. */
+.chart[data-density='overview'] { gap: var(--space-3); }
+.chart[data-density='overview'] .band { gap: var(--space-1); }
+.chart[data-density='overview'] .tileBtn { padding-bottom: 2px; }
+/* 107 live agents (lane org/data's registry fix added 7 areas) wrap the
+   single-agent and tool bands to two rows each: rows sit 4 px apart here and
+   the tool band takes no extra margin. Chip size and text never change. */
+.chart[data-density='overview'] .chips:not(.busyChips) { row-gap: var(--space-1); }
+.chart[data-density='overview'] .band[data-mcps] { margin-top: 0; }
+/* r4: with a mouse, Overview chips are 32 px tall (text unchanged), so the
+   whole org still fits one 1920 x 1080 screen as the roster grows (LinkedIn
+   Agent's team joined the direct reports: 829 px against 810). A touch screen
+   keeps the 36 px chip (and its 44 px target). */
+@media (pointer: fine) { .chart[data-density='overview'] .chip { min-height: 32px; } }
+/* /v7/org's 85% step (ORG-4): the chart is scaled 0.85, so every word under
+   13 px is drawn at 13 px first (13 x 0.85 = 11.05 px on screen). Names are
+   13 px or more already. Nothing on the chart lands under the 11 px floor. */
+.chart[data-density='small'] .eyebrow, .chart[data-density='small'] .bandCount,
+.chart[data-density='small'] .tileMeta, .chart[data-density='small'] .tileCount,
+.chart[data-density='small'] .chipMeta, .chart[data-density='small'] .apexMeta,
+.chart[data-density='small'] .dotMore { font-size: 13px; }
+
+/* The scrim is a real button (a tap closes the sheet), drawn as a plain veil. */
+.scrim { border: 0; padding: 0; margin: 0; width: auto; cursor: default; }
