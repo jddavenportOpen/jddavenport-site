@@ -258,6 +258,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
 .ticks{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4px;font:500 13px/1 var(--f-mono);color:var(--muted)}
 .reel-cap{min-height:48px;font-size:15px;color:var(--muted);display:flex;align-items:center}
 .daystats{margin-top:4px}
+#peak-label{display:inline}
 @media (prefers-reduced-motion:reduce){#pulse-svg line.head{transition:opacity .2s}}
 </style>
 </head>
@@ -301,7 +302,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
   <div class="sec-head">
    <div>
     <div class="kicker">01 · One day in the logs</div>
-    <h2 id="day-h">One full day, replayed: December 16</h2>
+    <h2 id="day-h">A full day, replayed</h2>
    </div>
    <span class="chip"><span class="dot"></span><span>From the logs · Dec 16</span></span>
   </div>
@@ -320,12 +321,12 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
   </div>
 
   <div class="stats daystats">
-   <div class="stat"><b data-k="turns-y">8,430</b><span>agent turns, one day's total</span></div>
-   <div class="stat"><b data-k="peak-active">19</b><span>agents working at once, <span id="peak-label">this day's peak</span></span></div>
-   <div class="stat"><b data-k="automations-day">336</b><span>background jobs on a schedule (66 are watchdogs)</span></div>
-   <div class="stat"><b data-k="tests-n">16,086</b><span>tests in the repo; the merge gate runs the ones a change touches</span></div>
+   <div class="stat"><b data-k="turns-y">8,430</b><span>agent turns, the day before this snapshot</span></div>
+   <div class="stat"><b data-k="peak-active">19</b><span>agents working at once, <span id="peak-label">Dec 16's peak</span></span></div>
+   <div class="stat"><b data-k="automations-day">336</b><span>background jobs on a schedule, as of Dec 16 (66 are watchdogs)</span></div>
+   <div class="stat"><b data-k="tests-n">16,086</b><span>tests in the repo, as of Dec 16; the merge gate runs the ones a change touches</span></div>
   </div>
-  <p class="fine">Pulled from the same inventory the system republishes at <a href="/api/metrics">/api/metrics</a>, plus a local per-hour activity log, counts only, baked in as a snapshot dated 2026-12-16. Five more dashboards like this one watch the same system: an agent-message graph, a cost map, a memory graph, a build history, and token usage. The one I've made public is <a href="/brain">/brain</a>, next.</p>
+  <p class="fine">Pulled from the same inventory the system republishes at <a href="/api/metrics">/api/metrics</a>, plus a local per-hour activity log, counts only. Five more dashboards like this one watch the same system: an agent-message graph, a cost map, a memory graph, a build history, and token usage. The one I've made public is <a href="/brain">/brain</a>, next.</p>
  </div>
 </section>
 
