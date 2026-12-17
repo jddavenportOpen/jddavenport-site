@@ -21,6 +21,7 @@ import { StatGrid } from './v7/showcase/StatGrid';
 import {
   RecruiterTreePanel, RecruiterFlowPanel, RecruiterBusPanel, RecruiterGalaxyPanel, RecruiterTimelinePanel, TokenBars,
 } from './v7/showcase/RecruiterPanels';
+import { LegacyHarness } from './LegacyHarness';
 import snapshot from './v7/showcase/data/snapshot.json';
 import s from './v7/showcase/showcase.module.css';
 import p from './page.module.css';
@@ -28,6 +29,9 @@ import p from './page.module.css';
 export default function Page() {
   const portraitPhone = useMedia(PORTRAIT_PHONE_MQ);
   const view = snapshot.view as any;
+  // The harness section below reuses this SAME number — never a second,
+  // separately-fetched "ships" figure that can drift from the one above.
+  const shipsCount = (snapshot.counts as any[]).find((c) => c.key === 'stats.ships_last_30d')?.value ?? 0;
   const heroTree = useMemo(() => (view.tree ? { org: view.tree.org, hidden: view.tree.hidden } : null), [view.tree]);
   // bake.ts freezes ReplayView's two Maps (runTools, laneCells) as [k, v][]
   // arrays (JSON cannot carry a Map); reconstruct them here.
@@ -38,13 +42,14 @@ export default function Page() {
   } : null), [view.replay]);
 
   return (
+    <>
     <div className={p.page}>
       <header className={p.head}>
         <div className={p.headRow}>
-          <span className={p.kicker}>Your system, at a glance</span>
-          <span className={p.badge} data-testid="recruiter-badge">Recruiter-safe view</span>
+          <span className={p.kicker}>JD Davenport — Founder &amp; Managing Director, BYU AI Foundry</span>
+          <a className={p.badge} href="https://book.jddavenport.com" data-testid="hero-book-cta">Book time</a>
         </div>
-        <h1 className={p.title}>Showcase</h1>
+        <h1 className={p.title}>My agent system, live</h1>
       </header>
       <div className={s.stack}>
         <HeroReplay view={replay} loading={false} counts={snapshot.heroCounts as any} recruiter
@@ -106,10 +111,14 @@ export default function Page() {
         <p className={s.recruiterFoot} data-testid="recruiter-foot">
           Counts and shapes only{view.as_of ? `, as of ${view.as_of}` : ''}. Built and run by one person.
         </p>
-        <p className={p.footLink}>
-          <a href="https://jddavenport.com">jddavenport.com</a>
-        </p>
       </div>
     </div>
+    <LegacyHarness
+      agents={snapshot.heroCounts.agents}
+      domains={snapshot.heroCounts.domains}
+      ships={shipsCount}
+      asOf={view.as_of ?? ''}
+    />
+    </>
   );
 }

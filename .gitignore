@@ -6,3 +6,5 @@ node_modules/
 version.json
 __pycache__/
 .next/
+tools/v7-showcase-build/out/
+tools/v7-showcase-build/node_modules/
