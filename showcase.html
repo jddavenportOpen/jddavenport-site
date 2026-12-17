@@ -245,6 +245,30 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
  .seam{display:none}
  *{transition:none!important;animation:none!important}
 }
+
+/* ---------- 01: the last 24 hours (time-lapse reel) ---------- */
+.reel{margin-top:22px;display:grid;gap:14px;max-width:640px}
+.pulse{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 12px 10px}
+#pulse-svg{display:block;width:100%;height:auto;overflow:visible}
+#pulse-svg rect.bar{fill:var(--line);transition:fill .25s}
+#pulse-svg rect.bar.hit{fill:var(--blue)}
+#pulse-svg rect.bar.now{fill:var(--coral)}
+#pulse-svg line.head{stroke:var(--sun);stroke-width:2;opacity:0;transition:opacity .2s,x1 .36s linear,x2 .36s linear}
+#pulse-svg line.head.on{opacity:1}
+.reel-cap{min-height:24px;font-size:15px;color:var(--muted)}
+.daystats{margin-top:4px}
+@media (prefers-reduced-motion:reduce){#pulse-svg line.head{transition:opacity .2s}}
+
+/* ---------- 02: dashboards (best-of panel cards) ---------- */
+.viz-cards{display:grid;gap:14px;margin-top:28px}
+.viz-card{padding:18px 18px 16px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.viz-card .vtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.viz-card h3{font:400 1.2rem/1.25 var(--f-serif);letter-spacing:-.005em}
+.viz-card p{color:var(--muted);font-size:15px;margin-top:8px}
+.viz-card svg{display:block;width:100%;height:28px;margin-top:12px}
+.viz-card svg rect{fill:var(--blue);opacity:.5}
+.viz-card .badge{font-size:12px;padding:4px 9px;white-space:nowrap}
+@media (min-width:720px){.viz-cards{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -282,16 +306,61 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
 
 <div class="seam dn" aria-hidden="true"></div>
 
+<section id="day" data-stage="noon" aria-labelledby="day-h">
+ <div class="wrap sec-noon">
+  <div class="sec-head">
+   <div>
+    <div class="kicker">01 · The last 24 hours</div>
+    <h2 id="day-h">A day in this system's life</h2>
+   </div>
+   <span class="chip"><span class="dot"></span><span>Counted from the system's own logs · 2026-12-16</span></span>
+  </div>
+  <p class="lede">Every number below is a count the system kept about itself while it worked, never the work's content. No names, no messages, no client data. Hit play to watch the day compress into a few seconds.</p>
+
+  <div class="reel">
+   <button id="replay" class="btn p" type="button" aria-pressed="false">▶︎ Replay the day</button>
+   <div class="pulse">
+    <svg id="pulse-svg" viewBox="0 0 480 64" preserveAspectRatio="none" role="img" aria-label="Agents running concurrently, by hour, over one day"></svg>
+   </div>
+   <p class="reel-cap" id="reel-cap" aria-live="polite">24 hours, by how many agents were running at once. Press play.</p>
+  </div>
+
+  <div class="stats daystats">
+   <div class="stat"><b data-k="turns-y">8,430</b><span>agent turns run yesterday</span></div>
+   <div class="stat"><b data-k="peak-active">19</b><span>agents working at once, peak today</span></div>
+   <div class="stat"><b data-k="jobs-bg">336</b><span>background jobs on a schedule — 66 are watchdogs</span></div>
+   <div class="stat"><b data-k="tests-n">16,086</b><span>tests guard every change before it ships</span></div>
+  </div>
+  <p class="fine">Pulled from the same inventory the system republishes at <a href="/api/metrics">/api/metrics</a>, plus a local per-hour activity log — counts only, baked in as a snapshot dated 2026-12-16. A live daily refresh is next.</p>
+ </div>
+</section>
+
+<section id="dashboards" data-stage="noon">
+ <div class="wrap sec-noon2">
+  <div class="kicker">02 · Dashboards</div>
+  <h2>The other views into the same system</h2>
+  <p class="lede">Six more ways I watch this thing run. These are internal, so the shapes here are illustrative, not live-embedded — the live, public one is <a href="/brain">/brain</a>, below.</p>
+  <div class="viz-cards">
+   <div class="viz-card"><div class="vtop"><h3>Replay</h3><span class="badge">Internal view</span></div><p>The reel above, with more history — every day since the system started logging itself.</p><svg viewBox="0 0 160 28" aria-hidden="true"><rect x="0" y="18" width="4" height="10"/><rect x="8" y="10" width="4" height="18"/><rect x="16" y="20" width="4" height="8"/><rect x="24" y="4" width="4" height="24"/><rect x="32" y="16" width="4" height="12"/><rect x="40" y="22" width="4" height="6"/><rect x="48" y="8" width="4" height="20"/><rect x="56" y="18" width="4" height="10"/><rect x="64" y="2" width="4" height="26"/><rect x="72" y="14" width="4" height="14"/><rect x="80" y="20" width="4" height="8"/><rect x="88" y="6" width="4" height="22"/><rect x="96" y="16" width="4" height="12"/><rect x="104" y="22" width="4" height="6"/><rect x="112" y="10" width="4" height="18"/><rect x="120" y="18" width="4" height="10"/><rect x="128" y="4" width="4" height="24"/><rect x="136" y="16" width="4" height="12"/><rect x="144" y="20" width="4" height="8"/><rect x="152" y="12" width="4" height="16"/></svg></div>
+   <div class="viz-card"><div class="vtop"><h3>Org graph</h3><span class="badge">Internal view</span></div><p>Live agent-to-agent messages, drawn as a graph — which agents actually talk to which.</p><svg viewBox="0 0 160 28" aria-hidden="true"><rect x="4" y="12" width="6" height="6" rx="3"/><rect x="40" y="4" width="6" height="6" rx="3"/><rect x="70" y="18" width="6" height="6" rx="3"/><rect x="100" y="8" width="6" height="6" rx="3"/><rect x="130" y="16" width="6" height="6" rx="3"/><rect x="150" y="6" width="6" height="6" rx="3"/></svg></div>
+   <div class="viz-card"><div class="vtop"><h3>Cost map</h3><span class="badge">Internal view</span></div><p>Where model time went, by the shape of the task — never by name.</p><svg viewBox="0 0 160 28" aria-hidden="true"><rect x="0" y="4" width="36" height="20"/><rect x="40" y="4" width="20" height="20"/><rect x="64" y="4" width="48" height="20"/><rect x="116" y="4" width="14" height="20"/><rect x="134" y="4" width="26" height="20"/></svg></div>
+   <div class="viz-card"><div class="vtop"><h3>Memory galaxy</h3><span class="badge">Internal view</span></div><p>Everything the agents remember — notes, people, projects, decisions — as one graph.</p><svg viewBox="0 0 160 28" aria-hidden="true"><circle cx="20" cy="14" r="3"/><circle cx="50" cy="6" r="2.4"/><circle cx="45" cy="22" r="2"/><circle cx="80" cy="12" r="3.4"/><circle cx="110" cy="20" r="2.2"/><circle cx="120" cy="6" r="2.8"/><circle cx="145" cy="14" r="2.4"/></svg></div>
+   <div class="viz-card"><div class="vtop"><h3>History</h3><span class="badge">Internal view</span></div><p>Everything built, grouped by kind, since this system started in February 2026.</p><svg viewBox="0 0 160 28" aria-hidden="true"><rect x="0" y="22" width="150" height="3"/><rect x="10" y="10" width="3" height="12"/><rect x="42" y="4" width="3" height="18"/><rect x="74" y="14" width="3" height="8"/><rect x="106" y="8" width="3" height="14"/><rect x="138" y="16" width="3" height="6"/></svg></div>
+   <div class="viz-card"><div class="vtop"><h3>Usage</h3><span class="badge">Internal view</span></div><p>Tokens and plan quota, as a shape over the last 30 days — not a figure I'd publish.</p><svg viewBox="0 0 160 28" aria-hidden="true"><rect x="0" y="16" width="4" height="12"/><rect x="8" y="10" width="4" height="18"/><rect x="16" y="20" width="4" height="8"/><rect x="24" y="4" width="4" height="24"/><rect x="32" y="14" width="4" height="14"/><rect x="40" y="18" width="4" height="10"/><rect x="48" y="8" width="4" height="20"/><rect x="56" y="12" width="4" height="16"/><rect x="64" y="6" width="4" height="22"/><rect x="72" y="16" width="4" height="12"/></svg></div>
+  </div>
+ </div>
+</section>
+
 <section id="system" data-stage="noon" aria-labelledby="system-h">
  <div class="wrap sec-noon">
   <div class="sec-head">
    <div>
-    <div class="kicker">01 · Live system view</div>
+    <div class="kicker">03 · Live system view</div>
     <h2 id="system-h">The AI operating system I run my work on</h2>
    </div>
    <span id="live-chip" class="chip"><span class="dot"></span><span id="chip-text">Snapshot · 2026-11-23</span></span>
   </div>
-  <p class="lede">My own agent system. I started building it in February 2026 and have built 100+ agents for it. One orchestrator hands out work and a durable job queue holds it. Email or messages to other people pass one gate that waits for my yes by default, apart from three narrow approvals I signed. It runs on a schedule on a Mac mini and republishes its own inventory when it ships.</p>
+  <p class="lede">My own agent system — Nerve Center. I started building it in February 2026 and have built 100+ agents for it. One orchestrator hands out work and a durable job queue holds it. A hook runs before and after every tool call; outward actions — a send, a spend, a push to someone else's repo — stop at a gate that waits for my yes by default, apart from three narrow approvals I've signed. Evals score agent quality on a cadence and can block a regression before it ships. Every background job has a watchdog, and the watchdog's own watchdog pages me if it goes quiet. It runs on a schedule on a Mac mini and republishes its own inventory when it ships.</p>
 
   <div class="stats">
    <div class="stat"><b>100+</b><span>agents built since February 2026</span></div>
@@ -330,7 +399,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
 
 <section id="projects" data-stage="noon">
  <div class="wrap sec-noon2">
-  <div class="kicker">02 · Projects</div>
+  <div class="kicker">04 · Projects</div>
   <h2>Code you can clone</h2>
   <p class="lede">Pieces I pulled out of the system above so other people can run them. The rest are on <a href="/projects">/projects</a>.</p>
   <div class="cards"><a class="card" href="https://github.com/jddavenportOpen/agent-safety-case-study"><div class="card-top"><h3>agent-safety-case-study</h3><span class="lang">Case study · MIT</span></div><p>What I let my AI agents do in my work and life, what broke, and what I changed after each incident.</p><p class="why"><span>Why it exists</span>Start here. Every guard on this page came out of an incident written up in it.</p><span class="go">github.com/jddavenportOpen/agent-safety-case-study ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/clawdling"><div class="card-top"><h3>clawdling</h3><span class="lang">JavaScript · AGPL-3.0</span></div><p>Run several Claude Code projects at once. When an agent says done, you see the test that ran after its last edit, or a flag that nobody checked.</p><p class="why"><span>Why it exists</span>The hardest part of agent development is organization. I wanted to run a lot of Claude Code sessions at once without getting lost.</p><span class="go">github.com/jddavenportOpen/clawdling ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/ccstitch"><div class="card-top"><h3>ccstitch</h3><span class="lang">Python · stdlib</span></div><p>A local trace viewer for Claude Code. It repairs the orphaned spans from claude-code#99607 and nests claude -p runs under the tool call that started them.</p><p class="why"><span>Why it exists</span>I hit this gap running Claude Code headless.</p><span class="go">github.com/jddavenportOpen/ccstitch ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/claude-code-behavior-specs"><div class="card-top"><h3>claude-code-behavior-specs</h3><span class="lang">Specs + repro scripts</span></div><p>Three Claude Code CLI bugs I hit running agents headless. Each has a repro script and the workaround I shipped.</p><p class="why"><span>Why it exists</span>So the bugs I hit come with a repro anyone can run.</p><span class="go">github.com/jddavenportOpen/claude-code-behavior-specs ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/warden"><div class="card-top"><h3>warden</h3><span class="lang">Python · zero dependencies</span></div><p>Lets an agent fix things on its own only when the fix can be undone and a check proves it worked. Rolls back on failure. 28 offline tests.</p><p class="why"><span>Why it exists</span>Every fix has to come with a working undo, or warden won't run it.</p><span class="go">github.com/jddavenportOpen/warden ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/recruit-copilot"><div class="card-top"><h3>recruit-copilot</h3><span class="lang">Claude Code plugin</span></div><p>A Claude Code plugin for a job search. It tailors a resume for each posting, checks the PDF a machine will read, and never submits.</p><p class="why"><span>Why it exists</span>Truthfully I hate filling in job applications. One bad auto-submit to a company you care about burns your shot there.</p><span class="go">github.com/jddavenportOpen/recruit-copilot ↗</span></a></div>
@@ -341,7 +410,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
 
 <section id="proof" data-stage="golden" aria-labelledby="proof-h">
  <div class="wrap sec-golden">
-  <div class="kicker">03 · Proof</div>
+  <div class="kicker">05 · Proof</div>
   <h2 id="proof-h">Live things you can open</h2>
   <p class="lede">The live map, the teardown, the Foundry and two apps I use myself.</p>
   <ul class="proof"><li><a class="pr" href="https://jddavenport.com/brain"><span class="badge live">Live</span><h3>The live brain</h3><p>Every agent, skill and background job in the running system as a live graph. Names and data hidden; the structure is real.</p><span class="url">jddavenport.com/brain ↗</span></a></li><li><a class="pr" href="https://jddavenport.com/teardown"><span class="badge doc">Teardown</span><h3>How I run my own agent system</h3><p>How it's built, three times it broke, and what I changed after each one.</p><span class="url">jddavenport.com/teardown ↗</span></a><a class="src" href="https://github.com/jddavenportOpen/agent-safety-case-study">Source: agent-safety-case-study ↗</a></li><li><a class="pr" href="https://aifoundry.byu.edu/work"><span class="badge live">BYU AI Foundry</span><h3>3 AI products shipped with student teams</h3><p>The Foundry I founded and run. 2 products are live and 1 is onboarding its first customers.</p><span class="url">aifoundry.byu.edu/work ↗</span></a></li><li><a class="pr" href="https://book.jddavenport.com"><span class="badge app">Live app</span><h3>BookJD</h3><p>A self-hosted booking app, my own Calendly: Next.js, Supabase and Google Calendar availability.</p><span class="url">book.jddavenport.com ↗</span></a><a class="src" href="https://github.com/jddavenportOpen/bookjd">Source: bookjd ↗</a></li><li><a class="pr" href="https://clawdacademy.app"><span class="badge app">Live app</span><h3>Clawdacademy</h3><p>A Claude Code plugin and site that scores habits from your own sessions and coaches your weakest one.</p><span class="url">clawdacademy.app ↗</span></a><a class="src" href="https://github.com/jddavenportOpen/ai-fluency-trainer">Source: ai-fluency-trainer ↗</a></li><li><a class="pr" href="https://jddavenport.com/projects"><span class="badge doc">Projects</span><h3>Everything else</h3><p>My own builds, the Foundry's products and client work, each with a working link.</p><span class="url">jddavenport.com/projects ↗</span></a></li></ul>
@@ -466,6 +535,62 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
   if(!isNaN(days)&&days<=2){chip.className='chip live';ct.textContent='Live · published '+(days<=0?'today':days===1?'yesterday':'2 days ago')}
   else if(lu){ct.textContent='Published by the system · '+lu}
  }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+ var PULSE=[6,4,8,6,7,9,19,10,8,5,12,9,11,8,7,9,11,9,7,12,12,9,10,16];
+ var FRAMES=[
+  {h:0,  c:"00:00 — the day opens quiet, a handful of agents on standby."},
+  {h:6,  c:"06:00 — 19 agents running at once, the day's peak."},
+  {h:9,  c:"09:00 — cron jobs and watchers start firing on their own schedule, nobody asked."},
+  {h:13, c:"13:00 — checks keep running in the background, all day, every day."},
+  {h:17, c:"17:00 — builds and reviews hand off to each other without me in the loop."},
+  {h:20, c:"20:00 — another wave: agents working concurrently again."},
+  {h:23, c:"23:00 — the day closes. 8,430 agent turns ran in total, all logged, nothing sent anywhere without a check."}
+ ];
+ var svg=document.getElementById('pulse-svg');
+ if(!svg)return;
+ var m=Math.max.apply(null,PULSE)||1, n=PULSE.length, bw=480/n;
+ var bars=PULSE.map(function(v,i){
+  var h=Math.max(3,56*v/m);
+  return '<rect class="bar" x="'+(i*bw+1).toFixed(1)+'" y="'+(62-h).toFixed(1)+'" width="'+(bw-2).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2"/>';
+ }).join('');
+ svg.innerHTML=bars+'<line class="head" id="head" x1="0" x2="0" y1="0" y2="64"/>';
+ var rbars=[].slice.call(svg.querySelectorAll('.bar'));
+ var head=document.getElementById('head');
+ var btn=document.getElementById('replay'), cap=document.getElementById('reel-cap');
+ var counters=[].slice.call(document.querySelectorAll('.daystats [data-k]'));
+ var targets=[8430,19,336,16086];
+ function fmt(v){return Math.round(v).toLocaleString('en-US')}
+ function setCounters(frac){
+  counters.forEach(function(el,i){el.textContent=fmt(targets[i]*frac)});
+ }
+ var timer=null;
+ function stop(){
+  if(timer){clearInterval(timer);timer=null}
+  rbars.forEach(function(b){b.classList.remove('hit','now')});
+  if(head)head.classList.remove('on');
+  if(btn){btn.textContent='▶︎ Replay the day';btn.setAttribute('aria-pressed','false')}
+ }
+ if(btn){
+  btn.addEventListener('click',function(){
+   if(timer){stop();setCounters(1);return}
+   setCounters(0);
+   var i=0,fi=0;
+   btn.textContent='■ Stop';btn.setAttribute('aria-pressed','true');
+   if(head)head.classList.add('on');
+   if(cap)cap.textContent=FRAMES[0].c;
+   timer=setInterval(function(){
+    rbars.forEach(function(b,bi){b.classList.toggle('hit',bi<i);b.classList.toggle('now',bi===i)});
+    if(head){var x=(i+0.5)*bw;head.setAttribute('x1',x.toFixed(1));head.setAttribute('x2',x.toFixed(1))}
+    setCounters(Math.min(1,(i+1)/n));
+    if(cap){for(var k=0;k<FRAMES.length;k++){if(i>=FRAMES[k].h)fi=k}cap.textContent=FRAMES[fi].c}
+    i++;
+    if(i>=n){stop();setCounters(1);if(cap)cap.textContent=FRAMES[FRAMES.length-1].c}
+   },380);
+  });
+ }
 })();
 </script>
 </body>
