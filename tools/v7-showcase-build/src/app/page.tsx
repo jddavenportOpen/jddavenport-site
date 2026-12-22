@@ -12,8 +12,9 @@
 // the live cockpit runs them through before painting a pixel. The result is
 // frozen into data/snapshot.json and imported here. Nothing on this page
 // calls the cockpit, or anything else, at runtime: no fetch, no SWR, no
-// operator session. It is a snapshot, refreshed daily by a cron + bake step,
-// never a live view.
+// operator session. It is a snapshot, refreshed every 30 minutes by a cron +
+// bake step (scripts/refresh-v7-showcase-public.sh), never a live view — the
+// FreshnessChip below the title says how old the one you're looking at is.
 import { useMemo } from 'react';
 import { HeroReplay } from './v7/showcase/HeroReplay';
 import { CardDeck, ShowCard, useMedia, PORTRAIT_PHONE_MQ } from './v7/showcase/ShowCard';
@@ -22,6 +23,7 @@ import {
   RecruiterTreePanel, RecruiterFlowPanel, RecruiterBusPanel, RecruiterGalaxyPanel, RecruiterTimelinePanel, TokenBars,
 } from './v7/showcase/RecruiterPanels';
 import { LegacyHarness } from './LegacyHarness';
+import { FreshnessChip } from './v7/showcase/FreshnessChip';
 import snapshot from './v7/showcase/data/snapshot.json';
 import s from './v7/showcase/showcase.module.css';
 import p from './page.module.css';
@@ -32,6 +34,13 @@ export default function Page() {
   // The harness section below reuses this SAME number — never a second,
   // separately-fetched "ships" figure that can drift from the one above.
   const shipsCount = (snapshot.counts as any[]).find((c) => c.key === 'stats.ships_last_30d')?.value ?? 0;
+  // A fixed (non-locale) UTC format, not toLocaleString: this renders once
+  // server-side for the initial HTML, and a locale-dependent format would
+  // mismatch the client's re-render (hydration error). The live, ticking
+  // "updated N min ago" relative version is the header's FreshnessChip,
+  // which defers to useEffect for exactly this reason.
+  const bakedAtLabel = (snapshot as any).baked_at
+    ? `${new Date((snapshot as any).baked_at).toISOString().slice(0, 16).replace('T', ' ')} UTC` : '';
   const heroTree = useMemo(() => (view.tree ? { org: view.tree.org, hidden: view.tree.hidden } : null), [view.tree]);
   // bake.ts freezes ReplayView's two Maps (runTools, laneCells) as [k, v][]
   // arrays (JSON cannot carry a Map); reconstruct them here.
@@ -46,10 +55,11 @@ export default function Page() {
     <div className={p.page}>
       <header className={p.head}>
         <div className={p.headRow}>
-          <span className={p.kicker}>JD Davenport — Founder &amp; Managing Director, BYU AI Foundry</span>
+          <span className={p.kicker}>JD Davenport, Founder &amp; Managing Director, BYU AI Foundry</span>
           <a className={p.badge} href="https://book.jddavenport.com" data-testid="hero-book-cta">Book time</a>
         </div>
         <h1 className={p.title}>My agent system, live</h1>
+        {(snapshot as any).baked_at && <FreshnessChip bakedAt={(snapshot as any).baked_at} className={p.freshness} />}
       </header>
       <div className={s.stack}>
         <HeroReplay view={replay} loading={false} counts={snapshot.heroCounts as any} recruiter
@@ -117,7 +127,7 @@ export default function Page() {
       agents={snapshot.heroCounts.agents}
       domains={snapshot.heroCounts.domains}
       ships={shipsCount}
-      asOf={view.as_of ?? ''}
+      asOf={bakedAtLabel}
     />
     </>
   );

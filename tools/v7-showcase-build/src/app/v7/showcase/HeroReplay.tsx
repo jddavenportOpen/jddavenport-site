@@ -2,8 +2,19 @@
 
 // HeroReplay — the showcase's opening shot: a recorded day of the fleet as a
 // stage of role lanes on a compressed clock (hero-stage.ts, HeroStage.tsx),
-// with counters that tick as sessions start and finish. "The org works while
-// I sleep."
+// with counters that tick as sessions start and finish. "The org works
+// around the clock" (headline made honest for day-heavy windows too,
+// 2026-12-21 — see the Day-and-night round below).
+//
+// Day-and-night round (2026-12-21, JD: "should we showcase it building
+// during the day too? not just at night"). The old headline was a hardcoded
+// constant ("The org works while I sleep.") true only on the nights the
+// focus window happened to land on night; a day-heavy 24h window still
+// showed it next to a daytime-only stage. The headline is now computed from
+// stage.opensAtNight (same source replayLabel already read), and a new stat
+// (complementSessions, hero-stage.ts) shows the OTHER half's real count
+// right beside the focus window's — "98 overnight" next to "41 during the
+// day" — from the same pills, so the two can never drift or double-count.
 //
 // Round 3 (2026-10-05 design review):
 //   - The claim and its proof come FIRST: headline, then the three live
@@ -67,7 +78,7 @@ import type { HeroCounts, ReplayView } from './recruiter-doors';
 import HeroTree from './HeroTree';
 import { buildHeroTree, contentKey, treeActivity, treeKeyIndex } from './hero-tree';
 import HeroStage, { heroClock, type StageClock } from './HeroStage';
-import { buildStage, stageCounts, tAt, windowSessions } from './hero-stage';
+import { buildStage, complementSessions, stageCounts, tAt, windowSessions } from './hero-stage';
 import { compact } from './showcase-model';
 import s from './hero.module.css';
 
@@ -237,14 +248,41 @@ export function HeroReplay({
   const win = hasStage && stage ? windowSessions(stage) : null;
   const winLabel = win && win.sessions > 0
     ? `${compact(win.sessions)} between ${hourFmt.format(win.from)} and ${hourFmt.format(win.to)}` : null;
+  // The honest other half: whichever of day/night the focus window did NOT
+  // pick, so the hero never reads as "only while I sleep" when the data has
+  // real daytime work too (JD 2026-12-21).
+  const comp = hasStage && stage ? complementSessions(stage) : null;
+  const compLabel = comp && comp.sessions > 0 ? (stage?.opensAtNight ? 'sessions during the day' : 'sessions overnight') : null;
   const replayLabel = stage?.opensAtNight ? 'Replay the night' : 'Replay the busiest hours';
+  // Honest headline (JD 2026-12-21: "should we showcase it building during
+  // the day too? not just at night"). The old copy ("The org works while I
+  // sleep.") was a hardcoded constant, true only on nights the focus window
+  // happened to land on — a visitor who opened the page on a day-heavy
+  // 24h window saw a night-only claim next to a day-only stage.
+  //
+  // Round 2 (independent review, 2026-12-21): the FIRST fix still used
+  // `stage.opensAtNight` to pick the claim, but that flag names which window
+  // the REPLAY focuses on (the busiest CONTIGUOUS stretch), not which half
+  // had more sessions overall — on a day-heavy day it stayed night-focused
+  // (the night was still the busiest unbroken run) while the headline then
+  // claimed "most of it while I sleep" with 689 day vs 235 night sitting
+  // right underneath it. The headline now reads the SAME win/comp numbers
+  // the stat row prints, so the two can never contradict each other. No
+  // em dash (JD's house style bans them): a period, not a dash.
+  const nightCount = stage?.opensAtNight ? win?.sessions : comp?.sessions;
+  const dayCount = stage?.opensAtNight ? comp?.sessions : win?.sessions;
+  const headline = hasStage
+    ? ((nightCount ?? 0) > (dayCount ?? 0)
+      ? 'The org works around the clock. Most of it while I sleep.'
+      : 'The org works around the clock. Day and night.')
+    : 'The org works around the clock.';
   return (
     <section className={`${s.hero} viz-surface`} ref={scopeRef} aria-label="Yesterday, replayed" data-testid="showcase-hero"
       data-tree={showTree || undefined}>
       <div className={s.intro}>
         <div className={s.claim}>
           <p className={s.kicker}>{hasStage ? 'Yesterday, replayed' : 'A recorded day'}</p>
-          <h2 className={s.headline}>The org works while I sleep.</h2>
+          <h2 className={s.headline}>{headline}</h2>
         </div>
         <div className={s.liveBlock}>
           {since && (
@@ -272,7 +310,13 @@ export function HeroReplay({
             <span className={s.clockDay} ref={dayEl}>{dayLine(t0)}</span>
           </p>
           <div className={s.controls}>
-            <button type="button" className={s.btn} onClick={toggle} aria-pressed={playing} aria-label={playing ? 'Pause' : 'Play'}
+            {/* No aria-pressed: the accessible name itself swaps between
+                "Play" and "Pause" (a media-button pattern, not a toggle with
+                a fixed label), so adding aria-pressed={playing} made a
+                screen reader announce "Pause, pressed" while playing —
+                readable as "currently paused" (independent review,
+                2026-12-21). */}
+            <button type="button" className={s.btn} onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}
               title={playing ? 'Pause' : 'Play'} data-testid="hero-play">
               {playing ? <Pause size={18} weight="fill" aria-hidden /> : <Play size={18} weight="fill" aria-hidden />}
               <span className={s.btnLabel}>{playing ? 'Pause' : 'Play'}</span>
@@ -324,6 +368,7 @@ export function HeroReplay({
         <div className={s.stats}>
           <Stat value={st ? compact(Math.max(st.sessions || st.runs, win?.sessions ?? 0)) : '?'} testid="hero-day"
             label={winLabel ? `sessions that day, ${winLabel}` : 'sessions that day'} />
+          {compLabel && comp && <Stat value={compact(comp.sessions)} label={compLabel} testid="hero-complement" />}
           <Stat value={compact(counts.runs_24h)} label="runs, last 24 hours" testid="hero-runs24" />
           <Stat value={compact(counts.agents)} label="agents" testid="hero-agents" />
         </div>

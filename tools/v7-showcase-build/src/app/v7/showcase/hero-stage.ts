@@ -690,6 +690,21 @@ export function windowSessions(stage: Pick<Stage, 'pills' | 'focusT0' | 'focusT1
   return { sessions: n, from: stage.focusT0, to };
 }
 
+/** The honest complement to windowSessions (JD 2026-12-21: "should we
+ *  showcase it building during the day too? not just at night"). The focus
+ *  window is always ONE of day or night (whichever had the busiest
+ *  contiguous stretch, see focusWindow above); a reader who only sees "98
+ *  overnight" never learns the other half ran too. Counted from the SAME
+ *  pills windowSessions reads, so the two numbers can never drift or
+ *  double-count a session. */
+export function complementSessions(stage: Pick<Stage, 'pills' | 'focusT0' | 'focusT1' | 'nightT1'>):
+  { sessions: number } {
+  const to = stage.nightT1 ?? stage.focusT1;
+  let n = 0;
+  for (const p of stage.pills) if (p.s < stage.focusT0 || p.s >= to) n += 1;
+  return { sessions: n };
+}
+
 /** A quiet stretch is a compressed gap on the axis from this many minutes
  *  (shorter ones barely move an hour tick; marking every 20-minute lull put a
  *  break beside nearly every hour). */

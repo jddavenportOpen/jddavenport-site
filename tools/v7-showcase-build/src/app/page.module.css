@@ -51,3 +51,9 @@
   opacity: 0.6;
   padding: 16px;
 }
+
+.freshness {
+  font-size: 12px;
+  color: var(--text-2, #888);
+  font-variant-numeric: tabular-nums;
+}

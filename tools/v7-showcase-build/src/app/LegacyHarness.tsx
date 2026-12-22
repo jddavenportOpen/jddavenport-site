@@ -295,7 +295,7 @@ const SYSTEM_HTML = `<section id="system" data-stage="noon" aria-labelledby="sys
    <div class="stat"><b>66</b><span>of those jobs are watchdogs</span></div>
    <div class="stat"><b>__SHIPS__</b><span>shipped-work log entries, last 30 days</span><svg class="spark" id="spark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="10.9" width="3" height="17.1" rx="1"/><rect x="4" y="12.2" width="3" height="15.8" rx="1"/><rect x="8" y="2.0" width="3" height="26.0" rx="1"/><rect x="12" y="16.2" width="3" height="11.8" rx="1"/><rect x="16" y="12.0" width="3" height="16.0" rx="1"/><rect x="20" y="6.9" width="3" height="21.1" rx="1"/><rect x="24" y="8.3" width="3" height="19.7" rx="1"/><rect x="28" y="20.9" width="3" height="7.1" rx="1"/><rect x="32" y="22.9" width="3" height="5.1" rx="1"/><rect x="36" y="23.9" width="3" height="4.1" rx="1"/><rect x="40" y="22.1" width="3" height="5.9" rx="1"/><rect x="44" y="25.2" width="3" height="2.8" rx="1"/><rect x="48" y="22.5" width="3" height="5.5" rx="1"/><rect x="52" y="22.7" width="3" height="5.3" rx="1"/><rect x="56" y="18.7" width="3" height="9.3" rx="1"/><rect x="60" y="21.5" width="3" height="6.5" rx="1"/><rect x="64" y="18.5" width="3" height="9.5" rx="1"/><rect x="68" y="22.3" width="3" height="5.7" rx="1"/><rect x="72" y="23.3" width="3" height="4.7" rx="1"/><rect x="76" y="24.3" width="3" height="3.7" rx="1"/><rect x="80" y="20.3" width="3" height="7.7" rx="1"/><rect x="84" y="21.1" width="3" height="6.9" rx="1"/><rect x="88" y="25.0" width="3" height="3.0" rx="1"/><rect x="92" y="24.3" width="3" height="3.7" rx="1"/><rect x="96" y="20.9" width="3" height="7.1" rx="1"/><rect x="100" y="19.5" width="3" height="8.5" rx="1"/><rect x="104" y="18.9" width="3" height="9.1" rx="1"/><rect x="108" y="22.5" width="3" height="5.5" rx="1"/><rect x="112" y="23.9" width="3" height="4.1" rx="1"/><rect x="116" y="25.8" width="3" height="2.2" rx="1"/></svg></div>
   </div>
-  <p class="fine">These counts are baked into this page from the same daily snapshot as the agent tree above — nothing on this page calls the system at runtime. A background job is one scheduled macOS LaunchAgent or cron entry. A watchdog is a job that checks other work and alerts when it fails. A shipped-work entry is one line in the system's work log.</p>
+  <p class="fine">These counts are rebuilt from the real system every 30 minutes and baked into this page, the same schedule as the agent tree above: nothing on this page calls the system live while you're looking at it. A background job is one scheduled macOS LaunchAgent or cron entry. A watchdog is a job that checks other work and alerts when it fails. A shipped-work entry is one line in the system's work log.</p>
 
   <div class="sys">
    <div class="diagram">
@@ -314,7 +314,7 @@ const SYSTEM_HTML = `<section id="system" data-stage="noon" aria-labelledby="sys
     </div>
    </div>
   </div>
-  <p class="fine">The map is drawn by hand from the running system: component names are real, hostnames and credentials are left out. This page is the snapshot from __ASOF__ &mdash; nothing on it calls the system at runtime.</p>
+  <p class="fine">The map is drawn by hand from the running system: component names are real, hostnames and credentials are left out. This page is rebuilt from it every 30 minutes, last at __ASOF__; nothing on it calls the system live while you're looking at it.</p>
  </div>
 </section>`;
 
