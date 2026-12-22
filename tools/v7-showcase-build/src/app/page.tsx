@@ -55,7 +55,16 @@ export default function Page() {
     <div className={p.page}>
       <header className={p.head}>
         <div className={p.headRow}>
-          <span className={p.kicker}>JD Davenport, Founder &amp; Managing Director, BYU AI Foundry</span>
+          {/* PM positioning (round 2, 2026-12-21): the Anthropic hiring manager and
+              the Microsoft recruiter both independently flagged this as the
+              highest-leverage fix in round 1 — "Principal PM, National Grid" wasn't
+              in the page's own text, so a PM-req recruiter's 30-second skim never saw
+              it without opening the resume PDF. From the approved fact bank
+              (APPROVED-FACTS.json: national-grid.title = "Principal Product Manager",
+              2022-2025), not invented. */}
+          <span className={p.kicker}>
+            JD Davenport &middot; Principal PM, National Grid &middot; Founder &amp; Managing Director, BYU AI Foundry
+          </span>
           <a className={p.badge} href="https://book.jddavenport.com" data-testid="hero-book-cta">Book time</a>
         </div>
         <h1 className={p.title}>My agent system, live</h1>

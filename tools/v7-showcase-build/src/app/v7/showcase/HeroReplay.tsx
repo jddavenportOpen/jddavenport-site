@@ -253,7 +253,10 @@ export function HeroReplay({
   // real daytime work too (JD 2026-12-21).
   const comp = hasStage && stage ? complementSessions(stage) : null;
   const compLabel = comp && comp.sessions > 0 ? (stage?.opensAtNight ? 'sessions during the day' : 'sessions overnight') : null;
-  const replayLabel = stage?.opensAtNight ? 'Replay the night' : 'Replay the busiest hours';
+  // The loop now plays the whole day, not just the focus window (2026-12-21
+  // day-and-night round) — "Replay the day", not "Replay the night", since
+  // night is no longer the only thing on stage.
+  const replayLabel = 'Replay the day';
   // Honest headline (JD 2026-12-21: "should we showcase it building during
   // the day too? not just at night"). The old copy ("The org works while I
   // sleep.") was a hardcoded constant, true only on nights the focus window
@@ -376,8 +379,8 @@ export function HeroReplay({
           <p className={s.hint}>
             {recruiter ? 'Each colour is one role' : 'Each colour is one agent'}. An arc is a report one agent sent
             another (a ring: it is waiting in that agent&apos;s inbox); a fan is subagents being spawned. Quiet stretches
-            are compressed so the whole {stage.opensAtNight ? 'night' : 'stretch'}{stage.handoff ? ' and the morning hand-off' : ''} fits;
-            the taller a band, the more sessions ran at once.
+            are compressed so the whole day fits, day and night{stage.handoff ? ' (with the morning hand-off marked)' : ''};
+            the faint band is local night, and the taller a lane&apos;s band, the more sessions ran at once.
           </p>
         )}
         {hasStage && st && (

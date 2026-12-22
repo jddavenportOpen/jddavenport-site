@@ -114,11 +114,15 @@ export const DENSE_WINDOW_MIN = 60;
 /** The focus when the night was quiet: the busiest this many minutes. */
 export const FOCUS_MIN = 480;
 /** The focus plays in about this many seconds at the least (the speed rises
- *  with a long focus, never falls below SPEED_UNITS_PER_S). */
+ *  with a long focus, never falls below SPEED_UNITS_PER_S). Superseded by
+ *  DAY_PLAY_S below for the loop's own speed (2026-12-21 day-and-night
+ *  round); still read for openX/refX's OPEN_AT fraction of the focus. */
 export const FOCUS_PLAY_S = 30;
-/** The loop starts this share of the focus before it, ends this share after. */
-export const LOOP_LEAD = 0.25;
-export const LOOP_TAIL = 0.06;
+/** The whole day's loop (2026-12-21: "should we showcase it building during
+ *  the day too? not just at night") plays in about this many seconds at the
+ *  least — longer than FOCUS_PLAY_S because it is a longer loop, not a
+ *  slower one; never falls below SPEED_UNITS_PER_S. */
+export const DAY_PLAY_S = 60;
 /** Where the hero opens: this share of the way through the focus (a focus
  *  with a morning hand-off opens just before its last hand-off instead). */
 export const OPEN_AT = 0.82;
@@ -253,11 +257,13 @@ export interface Stage {
   /** First activity .. last activity end (compressed). */
   startX: number;
   endX: number;
-  /** The focus window (the night, else the busiest hours), compressed. The
-   *  renderer zooms so this span fills the stage. */
+  /** The focus window (the night, else the busiest hours), compressed. Used
+   *  to pick which lanes earn a row and where play opens; the renderer zooms
+   *  to the LOOP below, not to this span. */
   focusX0: number;
   focusX1: number;
-  /** The loop: a little before the focus to a little after it. */
+  /** The loop: the whole day's activity, startX to endX. The renderer zooms
+   *  so this span fills the stage — day and night both play. */
   loopX0: number;
   loopX1: number;
   /** Where play opens (most of the focus drawn, the rest about to play), and
@@ -477,7 +483,16 @@ export function buildStage(view: ReplayView, opts: { byRole?: boolean; maxLanes?
   const focusX0 = cum[focus.m0];
   const focusX1 = cum[Math.min(MINUTES, focus.m1)];
   const span = Math.max(1, focusX1 - focusX0);
-  const speed = Math.max(SPEED_UNITS_PER_S, span / FOCUS_PLAY_S);
+  // The loop is the WHOLE day (2026-12-21, JD: "should we showcase it
+  // building during the day too? not just at night") — day and night both
+  // play, not just a window around the focus. The focus still decides which
+  // lanes earn a row (byKey below) and where play opens (openX); it no
+  // longer crops what plays. Speed comes from the full loop's span so a
+  // longer day does not play slower, just longer (DAY_PLAY_S).
+  const loopX0 = startX;
+  const loopX1 = endX;
+  const loopSpan = Math.max(1, loopX1 - loopX0);
+  const speed = Math.max(SPEED_UNITS_PER_S, loopSpan / DAY_PLAY_S);
   // A focus with a morning hand-off opens OPEN_BACK_S of play before its last
   // hand-off (the whole night drawn, the last fan-out landing in the first
   // second) and reaches its end, the first full picture, a few seconds in;
@@ -486,13 +501,6 @@ export function buildStage(view: ReplayView, opts: { byRole?: boolean; maxLanes?
   // The first full picture: the focus end (with a hand-off) or the open.
   const refX = Math.max(startX, Math.min(endX, handoffX == null ? focusX0 + OPEN_AT * span : focusX1));
   const openX = handoffX == null ? refX : Math.max(focusX0, Math.min(refX, handoffX) - OPEN_BACK_S * speed);
-  // The loop starts a little before the focus (never before the day's first
-  // session), so "Replay the night" plays the night in, from the evening. The
-  // stretch left of the replayed day is drawn as outside it (HeroStage), not
-  // as an empty stage. (Round 3 clamped the start so that stretch was never
-  // in view, which started the replay at 2 AM, after most of the night.)
-  const loopX0 = Math.min(openX, Math.max(startX, focusX0 - LOOP_LEAD * span));
-  const loopX1 = Math.max(openX + 1, Math.min(endX, focusX1 + LOOP_TAIL * span));
 
   // Lanes: one per agent (or role word). Recruiter mode folds the anonymous
   // "Agent" seats into the shared lane: a lane named "Agent" says nothing,
