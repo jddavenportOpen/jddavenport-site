@@ -39,7 +39,6 @@ Things you can drop into your own Claude Code setup.
 | Repo | What it is | Read |
 |---|---|---|
 | [clawdling](https://github.com/jddavenportOpen/clawdling) | The open, bring-your-own-key personal AI OS engine: chat that acts, a multi-pane Claude Code cockpit, headless workers. AGPL-3.0 | [Clawdling: the open engine](/docs/builds/clawdling/) |
-| [openplaud](https://github.com/jddavenportOpen/openplaud) | A free, self-hosted manager for Plaud voice recordings, with your own transcription keys or local Whisper | [Voice notes into the second brain](/docs/builds/plaud-voice-notes/) |
 
 ## Apps
 

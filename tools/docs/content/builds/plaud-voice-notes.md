@@ -1,6 +1,6 @@
 ---
 title: "Voice notes into the second brain"
-description: "Recorder to transcript to tasks and CRM notes, the precision problems of version one, and the open-source openplaud."
+description: "Recorder to transcript to tasks and CRM notes, and the precision problems of version one."
 section: builds
 group: "Research and content"
 order: 100
@@ -72,26 +72,6 @@ A recording where I say "I should look into that" is not the same as a commitmen
 
 Same lesson both times: a job that can fail silently will. Make failure loud and make "nothing processed for too long" its own alarm.
 
-## openplaud: the open-source piece
-
-The part that's general enough to share is public: [jddavenportOpen/openplaud](https://github.com/jddavenportOpen/openplaud), a free, self-hosted manager for Plaud recordings. You don't need Plaud's subscription to use your own recordings.
-
-From its README:
-
-- Watches your Plaud sync folder for new recordings.
-- Transcribes with local Whisper (free), Groq (fast) or Deepgram (adds speaker labels), falling back through that chain in order.
-- Full-text search across every transcript.
-- Audio playback with a waveform and segment navigation.
-- Runs with Docker in one command, or with Bun directly.
-
-```bash
-git clone https://github.com/jddavenportOpen/openplaud.git
-cd openplaud
-docker compose up --build
-```
-
-Then open the local address the README gives you. Optional API keys for Groq or Deepgram go in a `.env` file; without them it uses local Whisper.
-
-The routing into tasks and a CRM isn't in the public repo. That part is wired into my own [second brain](/docs/nerve-center/the-second-brain/) and [CRM](/docs/nerve-center/the-crm/), and the lessons above are the part worth taking with you.
+The routing into tasks and a CRM is wired into my own [second brain](/docs/nerve-center/the-second-brain/) and [CRM](/docs/nerve-center/the-crm/). The lessons above are the part worth taking with you.
 
 **Next:** [Course-expert agents](/docs/builds/course-expert-agents/)

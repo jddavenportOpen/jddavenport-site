@@ -5,17 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Voice notes into the second brain · JD Davenport Docs</title>
-<meta name="description" content="Recorder to transcript to tasks and CRM notes, the precision problems of version one, and the open-source openplaud.">
+<meta name="description" content="Recorder to transcript to tasks and CRM notes, and the precision problems of version one.">
 <link rel="canonical" href="https://jddavenport.com/docs/builds/plaud-voice-notes/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="JD Davenport">
 <meta property="og:url" content="https://jddavenport.com/docs/builds/plaud-voice-notes/">
 <meta property="og:title" content="Voice notes into the second brain · JD Davenport Docs">
-<meta property="og:description" content="Recorder to transcript to tasks and CRM notes, the precision problems of version one, and the open-source openplaud.">
+<meta property="og:description" content="Recorder to transcript to tasks and CRM notes, and the precision problems of version one.">
 <meta property="og:image" content="https://jddavenport.com/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Voice notes into the second brain · JD Davenport Docs">
-<meta name="twitter:description" content="Recorder to transcript to tasks and CRM notes, the precision problems of version one, and the open-source openplaud.">
+<meta name="twitter:description" content="Recorder to transcript to tasks and CRM notes, and the precision problems of version one.">
 <meta name="twitter:image" content="https://jddavenport.com/images/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script defer src="/_vercel/insights/script.js"></script>
@@ -281,8 +281,8 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/docs/">Docs</a></li><li><a href="/docs/builds/">Builds</a></li></ol></nav>
   <div class="kicker">Research and content</div>
   <h1>Voice notes into the second brain</h1>
-  <p class="doc-lead">Recorder to transcript to tasks and CRM notes, the precision problems of version one, and the open-source openplaud.</p>
-  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">October 5, 2026</time></span><span aria-hidden="true">·</span><span>6 min read</span></p>
+  <p class="doc-lead">Recorder to transcript to tasks and CRM notes, and the precision problems of version one.</p>
+  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">October 5, 2026</time></span><span aria-hidden="true">·</span><span>5 min read</span></p>
   <div class="prose">
 <p>I carry a Plaud voice recorder. When I talk into it, the recording ends up transcribed on my own machine, and the things in it get routed: action items to my task lists, people to my CRM, meeting context to the right area of my notes. I don't type anything after I stop talking.</p>
 <p>The routing is the easy part to describe. The hard part was precision. Version one was confidently wrong in ways that polluted long-term memory, and most of this article is about that.</p>
@@ -316,22 +316,14 @@
 <p><strong>May 2026: the schedule vanished.</strong> The pipeline's scheduled job was lost and nothing ran for two days. Nothing alerted, because nothing was failing. When it was restored, a backfill processed 99 recordings that had piled up and wrote 88 notes, against zero in the gap. The fix restored the job, corrected a bug in which transcript took precedence when one came back empty, and added a size guard after a stuck recording produced an audio file big enough to run the backfill out of memory. Later, a retry-with-backoff layer added an aging alert: a recording that's still failing 72 hours after its first failure pages me once.</p>
 <p><strong>September 22 to October 4, 2026: extraction went dark.</strong> A crash in the extractor's logging setup stopped processing, and three long recordings got stuck. The fix, shipped October 4, made the job report an honest failure (a nonzero exit and a named failure key) instead of dying quietly, plus a backfill script. The next live run processed the backlog.</p>
 <p>Same lesson both times: a job that can fail silently will. Make failure loud and make "nothing processed for too long" its own alarm.</p>
-<h2 id="openplaud-the-open-source-piece"><a class="anchor" href="#openplaud-the-open-source-piece" aria-hidden="true" tabindex="-1">#</a>openplaud: the open-source piece</h2>
-<p>The part that's general enough to share is public: <a href="https://github.com/jddavenportOpen/openplaud" target="_blank" rel="noopener">jddavenportOpen/openplaud</a>, a free, self-hosted manager for Plaud recordings. You don't need Plaud's subscription to use your own recordings.</p>
-<p>From its README:</p>
-<ul><li>Watches your Plaud sync folder for new recordings.</li><li>Transcribes with local Whisper (free), Groq (fast) or Deepgram (adds speaker labels), falling back through that chain in order.</li><li>Full-text search across every transcript.</li><li>Audio playback with a waveform and segment navigation.</li><li>Runs with Docker in one command, or with Bun directly.</li></ul>
-<div class="code-block"><div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn" type="button" hidden aria-label="Copy code">Copy</button></div><pre><code class="language-bash">git clone https://github.com/jddavenportOpen/openplaud.git
-cd openplaud
-docker compose up --build</code></pre></div>
-<p>Then open the local address the README gives you. Optional API keys for Groq or Deepgram go in a <code>.env</code> file; without them it uses local Whisper.</p>
-<p>The routing into tasks and a CRM isn't in the public repo. That part is wired into my own <a href="/docs/nerve-center/the-second-brain/">second brain</a> and <a href="/docs/nerve-center/the-crm/">CRM</a>, and the lessons above are the part worth taking with you.</p>
+<p>The routing into tasks and a CRM is wired into my own <a href="/docs/nerve-center/the-second-brain/">second brain</a> and <a href="/docs/nerve-center/the-crm/">CRM</a>. The lessons above are the part worth taking with you.</p>
 <p><strong>Next:</strong> <a href="/docs/builds/course-expert-agents/">Course-expert agents</a></p>
   </div>
   
   <nav class="prev-next" aria-label="Previous and next"><a class="pn pn-prev" href="/docs/builds/newsletter/" rel="prev"><span class="pn-dir">← Previous</span><span class="pn-title">The newsletter pipeline</span></a><a class="pn pn-next" href="/docs/builds/course-expert-agents/" rel="next"><span class="pn-dir">Next →</span><span class="pn-title">Course-expert agents</span></a></nav>
 </article>
 </main>
-<aside class="docs-toc" aria-label="On this page"><div class="toc-inner"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#the-pipeline">The pipeline</a></li><li class="toc-l2"><a href="#transcription-the-model-matters-more-than-you-d-think">Transcription: the model matters more than you&#x27;d think</a></li><li class="toc-l2"><a href="#the-precision-problems">The precision problems</a></li><li class="toc-l2"><a href="#captured-is-not-committed">Captured is not committed</a></li><li class="toc-l2"><a href="#two-silent-outages">Two silent outages</a></li><li class="toc-l2"><a href="#openplaud-the-open-source-piece">openplaud: the open-source piece</a></li></ul></div></aside>
+<aside class="docs-toc" aria-label="On this page"><div class="toc-inner"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#the-pipeline">The pipeline</a></li><li class="toc-l2"><a href="#transcription-the-model-matters-more-than-you-d-think">Transcription: the model matters more than you&#x27;d think</a></li><li class="toc-l2"><a href="#the-precision-problems">The precision problems</a></li><li class="toc-l2"><a href="#captured-is-not-committed">Captured is not committed</a></li><li class="toc-l2"><a href="#two-silent-outages">Two silent outages</a></li></ul></div></aside>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
