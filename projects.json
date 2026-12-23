@@ -89,15 +89,15 @@
    "thumb": null
   },
   {
-   "slug": "recruit-copilot",
+   "slug": "plaud-voice-notes",
    "group": "My own builds",
-   "title": "recruit-copilot",
-   "kind": "Claude Code plugin · MIT",
-   "line": "A Claude Code plugin for a job search. It tailors a resume for each posting, checks the PDF a machine will read, and never submits. Truthfully I hate filling in job applications.",
+   "title": "Plaud voice-note pipeline",
+   "kind": "Build write-up",
+   "line": "I carry a Plaud recorder. Each recording gets transcribed on my own machine, then action items go to my task lists, people to my CRM and context to my notes.",
    "links": [
     {
-     "label": "View repo",
-     "url": "https://github.com/jddavenportOpen/recruit-copilot"
+     "label": "Read the write-up",
+     "url": "https://jddavenport.com/docs/builds/plaud-voice-notes/"
     }
    ],
    "thumb": null
@@ -121,7 +121,7 @@
    "group": "BYU AI Foundry",
    "title": "BYU AI Foundry",
    "kind": "Program · BYU Marriott",
-   "line": "A program at BYU Marriott that builds AI for real clients. I'm the founder and managing director.",
+   "line": "A program at BYU Marriott that builds AI products for clients. I've trained 30+ AI product builders. Role: Managing Director - Lead PM.",
    "links": [
     {
      "label": "Visit site",
@@ -200,10 +200,10 @@
   },
   {
    "slug": "siemens-spark-ai",
-   "group": "Siemens, and client work",
+   "group": "Siemens",
    "title": "Spark AI at Siemens",
-   "kind": "Siemens · Summer 2026",
-   "line": "An internal tool that installs a library of Claude Code agents, each set up for one job. My manager had the idea. I built it and demoed it live to the team.",
+   "kind": "Siemens · 2026",
+   "line": "An internal tool that installs a library of Claude Code agents, each set up for one job. I built the agents and an eval for each agent and skill, and demoed it live to the team.",
    "links": [
     {
      "label": "Read the case study",
@@ -211,29 +211,7 @@
     }
    ],
    "thumb": null
-  },
-  {
-   "slug": "fable-software",
-   "group": "Siemens, and client work",
-   "title": "Fable Software",
-   "kind": "Client work",
-   "line": "I did go-to-market, SEO and build audits for Fable Software. Its live products include SpeedPrep, ReadyStack and Deckboard.",
-   "links": [
-    {
-     "label": "SpeedPrep",
-     "url": "https://speedprep.ai"
-    },
-    {
-     "label": "ReadyStack",
-     "url": "https://readystack.dev"
-    },
-    {
-     "label": "Deckboard",
-     "url": "https://deckboard.party"
-    }
-   ],
-   "thumb": null
   }
  ],
- "count": 15
+ "count": 14
 }

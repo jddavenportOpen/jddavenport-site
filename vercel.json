@@ -47,12 +47,27 @@
     },
     {
       "source": "/newsletter/drafts",
-      "destination": "/newsletter/drafts/",
-      "permanent": true
+      "destination": "/newsletter",
+      "permanent": false
+    },
+    {
+      "source": "/newsletter/drafts/:path*",
+      "destination": "/newsletter",
+      "permanent": false
     },
     {
       "source": "/sundance-trip/",
       "destination": "/sundance-trip",
+      "permanent": true
+    },
+    {
+      "source": "/showcase-legacy",
+      "destination": "/showcase",
+      "permanent": true
+    },
+    {
+      "source": "/showcase.html",
+      "destination": "/showcase",
       "permanent": true
     }
   ],
@@ -78,10 +93,6 @@
       "destination": "/showcase-app/index.html"
     },
     {
-      "source": "/showcase-legacy",
-      "destination": "/showcase.html"
-    },
-    {
       "source": "/brain",
       "destination": "/brain.html"
     },
@@ -104,10 +115,6 @@
     {
       "source": "/newsletter/contribute",
       "destination": "/newsletter/contribute.html"
-    },
-    {
-      "source": "/newsletter/drafts/:slug(\\d{4}-\\d{2}[a-z-]*)",
-      "destination": "/newsletter/drafts/:slug.html"
     },
     {
       "source": "/api/confirm",

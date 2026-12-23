@@ -145,9 +145,22 @@ def _sub(page, pattern, repl, what, flags=0):
     return new
 
 
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December")
+# A baked date is written out ("December 16, 2026"): site rule, no numeric dates in copy.
+# The old ISO form still matches, so a page that was never converted refreshes cleanly.
+DATE_TEXT = r"(?:\d{4}-\d{2}-\d{2}|[A-Z][a-z]+ \d{1,2}, \d{4})"
+
+
+def long_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{MONTHS[m - 1]} {d}, {y}"
+
+
 def _shared(page, as_of):
-    page = _sub(page, r'(<span id="chip-text">Snapshot · )[^<]*(</span>)', as_of, "chip date")
-    return _sub(page, r"(the snapshot from )\d{4}-\d{2}-\d{2}()", as_of, "fine-print date")
+    when = long_date(as_of)
+    page = _sub(page, r'(<span id="chip-text">Snapshot · )[^<]*(</span>)', when, "chip date")
+    return _sub(page, r"(the snapshot from )" + DATE_TEXT + "()", when, "fine-print date")
 
 
 def _num(page, key, value):
@@ -240,7 +253,8 @@ def refresh(feed: dict, root: Path = ROOT, dry_run: bool = False) -> str:
     brain_path, showcase_path = root / "brain.html", root / "showcase.html"
     brain, showcase = brain_path.read_text("utf-8"), showcase_path.read_text("utf-8")
 
-    baked = re.search(r'<span id="chip-text">Snapshot · (\d{4}-\d{2}-\d{2})</span>', brain)
+    # The chip shows the date written out; the inline SNAP keeps the ISO date to compare.
+    baked = re.search(r'^ var SNAP=\{"as_of": "(\d{4}-\d{2}-\d{2})"', brain, re.M)
     if baked and snap["as_of"] < baked.group(1):
         raise Keep(f"feed as_of {snap['as_of']} is older than the baked {baked.group(1)}")
 

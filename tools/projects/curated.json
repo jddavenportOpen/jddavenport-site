@@ -52,11 +52,11 @@
           "links": [{"label": "View repo", "url": "https://github.com/jddavenportOpen/warden"}]
         },
         {
-          "slug": "recruit-copilot",
-          "title": "recruit-copilot",
-          "kind": "Claude Code plugin · MIT",
-          "line": "A Claude Code plugin for a job search. It tailors a resume for each posting, checks the PDF a machine will read, and never submits. Truthfully I hate filling in job applications.",
-          "links": [{"label": "View repo", "url": "https://github.com/jddavenportOpen/recruit-copilot"}]
+          "slug": "plaud-voice-notes",
+          "title": "Plaud voice-note pipeline",
+          "kind": "Build write-up",
+          "line": "I carry a Plaud recorder. Each recording gets transcribed on my own machine, then action items go to my task lists, people to my CRM and context to my notes.",
+          "links": [{"label": "Read the write-up", "url": "https://jddavenport.com/docs/builds/plaud-voice-notes/"}]
         },
         {
           "slug": "agent-evals-starter",
@@ -70,13 +70,13 @@
     {
       "id": "foundry",
       "title": "BYU AI Foundry",
-      "lede": "I founded the Foundry in 2025 and run it. 12+ projects have shipped through it. These are some of them, plus the Claude Code plugins the teams build with.",
+      "lede": "I founded the BYU AI Foundry in 2025 and run it. 12+ projects shipped through the BYU AI Foundry. Here are some of them, plus the Claude Code plugins the teams build with.",
       "items": [
         {
           "slug": "ai-foundry-program",
           "title": "BYU AI Foundry",
           "kind": "Program · BYU Marriott",
-          "line": "A program at BYU Marriott that builds AI for real clients. I'm the founder and managing director.",
+          "line": "A program at BYU Marriott that builds AI products for clients. I've trained 30+ AI product builders. Role: Managing Director - Lead PM.",
           "links": [{"label": "Visit site", "url": "https://aifoundry.byu.edu"}, {"label": "Our work", "url": "https://aifoundry.byu.edu/work"}],
           "thumb": "ai-foundry-program"
         },
@@ -116,22 +116,15 @@
     },
     {
       "id": "client-work",
-      "title": "Siemens, and client work",
-      "lede": "My summer 2026 work at Siemens, and paid consulting I've done for a software company.",
+      "title": "Siemens",
+      "lede": "",
       "items": [
         {
           "slug": "siemens-spark-ai",
           "title": "Spark AI at Siemens",
-          "kind": "Siemens · Summer 2026",
-          "line": "An internal tool that installs a library of Claude Code agents, each set up for one job. My manager had the idea. I built it and demoed it live to the team.",
+          "kind": "Siemens · 2026",
+          "line": "An internal tool that installs a library of Claude Code agents, each set up for one job. I built the agents and an eval for each agent and skill, and demoed it live to the team.",
           "links": [{"label": "Read the case study", "url": "https://jddavenport.com/work/siemens-spark-ai"}]
-        },
-        {
-          "slug": "fable-software",
-          "title": "Fable Software",
-          "kind": "Client work",
-          "line": "I did go-to-market, SEO and build audits for Fable Software. Its live products include SpeedPrep, ReadyStack and Deckboard.",
-          "links": [{"label": "SpeedPrep", "url": "https://speedprep.ai"}, {"label": "ReadyStack", "url": "https://readystack.dev"}, {"label": "Deckboard", "url": "https://deckboard.party"}]
         }
       ]
     }

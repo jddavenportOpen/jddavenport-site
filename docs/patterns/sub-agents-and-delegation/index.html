@@ -71,7 +71,7 @@
 </ul>
 <p class="tree-group">#2 Agent tracing</p>
 <ul>
-<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals: a deep dive for aspiring AI PMs</a></li>
+<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals for AI PMs</a></li>
 </ul>
 <p class="tree-group">#3 Building and judgment</p>
 <ul>
@@ -235,7 +235,6 @@
 <li><a href="/docs/builds/openbudget/">OpenBudget: a self-hosted budget app</a></li>
 <li><a href="/docs/builds/harnessview/">harnessview: see your harness</a></li>
 <li><a href="/docs/builds/clawdling/">Clawdling: the open engine</a></li>
-<li><a href="/docs/builds/recruit-copilot/">recruit-copilot: a job search as a verification problem</a></li>
 <li><a href="/docs/builds/voiceclaw/">VoiceClaw: a phone agent</a></li>
 </ul>
 </details>
@@ -283,7 +282,7 @@
   <div class="kicker">Agents</div>
   <h1>Sub-agents and delegation</h1>
   <p class="doc-lead">When to delegate, foreground vs background, what the prompt must carry, timeouts that actually kill, and naming the model tier on every lane.</p>
-  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">2026-10-05</time></span><span aria-hidden="true">·</span><span>6 min read</span></p>
+  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">October 5, 2026</time></span><span aria-hidden="true">·</span><span>6 min read</span></p>
   <div class="prose">
 <p>Delegate work that needs judgment and would flood your own context. Do quick things yourself. Call a CLI when the job is a command. And when you do delegate, the prompt is the whole world the sub-agent gets, so it has to carry everything: the goal, the output, the boundaries and the model tier.</p>
 <p>A sub-agent in Claude Code is a separate agent with its own context window, its own tools and its own instructions. It works, then hands back a result. That separation is the point: the parent stays focused, and the child can read fifty files without filling the parent's window.</p>

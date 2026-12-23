@@ -141,15 +141,15 @@ def build_page(data):
     sections = []
     for g in data["groups"]:
         cards = "\n".join(card(i) for i in g["items"])
+        lede = f'    <p class="lede">{esc(g["lede"])}</p>\n' if g.get("lede") else ""
         sections.append(f"""  <section class="wrap grp" id="{g['id']}" aria-labelledby="{g['id']}-h">
     <h2 id="{g['id']}-h">{esc(g['title'])}</h2>
-    <p class="lede">{esc(g['lede'])}</p>
-    <ul class="cards">
+{lede}    <ul class="cards">
 {cards}
     </ul>
   </section>""")
-    desc = ("Projects by JD Davenport: my own builds on Claude Code, BYU AI Foundry products, "
-            "Spark AI at Siemens, and client work. Each links to the live thing.")
+    desc = ("Projects by JD Davenport: my own builds on Claude Code, BYU AI Foundry products "
+            "and Spark AI at Siemens. Each links to the live thing.")
     page = bw.head("Projects · JD Davenport", desc, "/projects", PAGE_CSS)
     page += f"""
 <main id="main" data-stage="dawn">

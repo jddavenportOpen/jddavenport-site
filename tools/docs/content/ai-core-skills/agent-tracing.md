@@ -1,5 +1,5 @@
 ---
-title: "Agent tracing and evals: a deep dive for aspiring AI PMs"
+title: "Agent tracing and evals for AI PMs"
 description: "How to see what an agent did, how to judge whether it was good, and the eval habits Anthropic, Arize and WorkOS shared at AI Engineer New York."
 section: ai-core-skills
 group: "#2 Agent tracing"

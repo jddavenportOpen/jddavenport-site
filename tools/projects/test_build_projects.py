@@ -184,7 +184,9 @@ class BuildOutput(unittest.TestCase):
     def test_client_section(self):
         # newsletter drafts link /projects#client-work
         self.assertIn('id="client-work"', self.html)
-        self.assertIn(">Client work<", self.html)
+        self.assertIn(">Siemens<", self.html)
+        # JD 2026-12-23: freelance stays off; the Fable Software card is gone
+        self.assertNotIn("Fable Software", self.html)
         self.assertNotIn("client says yes", self.html)
 
     def test_no_unbacked_agent_counts(self):

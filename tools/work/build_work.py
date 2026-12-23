@@ -294,7 +294,7 @@ FOOTER = """
     <div class="foot">
       <div>
         <div class="who">JD Davenport</div>
-        <p>Founder &amp; Managing Director, BYU AI Foundry</p>
+        <p>Managing Director - Lead PM, BYU AI Foundry</p>
         <p><a class="tap" href="mailto:me@jddavenport.com">me@jddavenport.com</a></p>
       </div>
       <nav aria-label="Footer">
@@ -343,13 +343,18 @@ def card(item):
         )
     collab = f'<p class="w">{esc(item["collaborator"])}</p>' if item.get("collaborator") else ""
     when = f' · {esc(item["year"])}' if kind == "case-study" and item.get("year") else ""
+    # A program card names its years instead of "Current role" (rule: dates in years only).
+    kind_text = esc(item["year"]) if kind == "program" and item.get("year") else KIND_LABEL[kind]
+    # card_summary: an optional /work card line. The case-study page keeps "summary",
+    # so a figure shown in its Results is not repeated in the summary above it.
+    card_text = item.get("card_summary") or item["summary"]
     tag_li = "".join(f"<li>{esc(t)}</li>" for t in item["tags"])
     label = ACTION[kind]
     return f"""    <li class="card" data-kind="{kind}" data-tags="{esc(tags)}" data-search="{esc(search)}">
       {thumb}<div class="in">
-        <p class="kind">{KIND_LABEL[kind]}{when}</p>
+        <p class="kind">{kind_text}{when}</p>
         <h3>{esc(item["title"])}</h3>
-        <p class="d">{esc(item["summary"])}</p>
+        <p class="d">{esc(card_text)}</p>
         <p class="r"><b>Role:</b> {esc(item.get("role", ""))}</p>
         {collab}
         <ul class="tags" aria-label="Tags">{tag_li}</ul>
@@ -537,8 +542,8 @@ def build_case(item, prev_item, next_item):
     return page
 
 
-SERVED = ("slug", "title", "kind", "role", "summary", "tags", "url", "collaborator", "year",
-          "confidentiality_note", "body_md", "group")
+SERVED = ("slug", "title", "kind", "role", "summary", "card_summary", "tags", "url", "collaborator",
+          "year", "confidentiality_note", "body_md", "group")
 NEVER_SERVED = ("jd_needs_to_confirm", "receipts", "status")
 
 

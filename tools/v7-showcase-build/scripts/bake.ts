@@ -75,5 +75,6 @@ const page = {
 
 const outDir = join(__dirname, '..', 'src', 'app', 'v7', 'showcase', 'data');
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'snapshot.json'), JSON.stringify(page));
+// Site rule: no em or en dashes in copy. Upstream labels carry them ("The cockpit \u2014 a live web chat").
+writeFileSync(join(outDir, 'snapshot.json'), JSON.stringify(page).replace(/\s*[\u2013\u2014]\s*/g, ': '));
 console.log('baked snapshot ->', join(outDir, 'snapshot.json'), `(${JSON.stringify(page).length} bytes)`);

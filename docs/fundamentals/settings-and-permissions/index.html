@@ -71,7 +71,7 @@
 </ul>
 <p class="tree-group">#2 Agent tracing</p>
 <ul>
-<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals: a deep dive for aspiring AI PMs</a></li>
+<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals for AI PMs</a></li>
 </ul>
 <p class="tree-group">#3 Building and judgment</p>
 <ul>
@@ -235,7 +235,6 @@
 <li><a href="/docs/builds/openbudget/">OpenBudget: a self-hosted budget app</a></li>
 <li><a href="/docs/builds/harnessview/">harnessview: see your harness</a></li>
 <li><a href="/docs/builds/clawdling/">Clawdling: the open engine</a></li>
-<li><a href="/docs/builds/recruit-copilot/">recruit-copilot: a job search as a verification problem</a></li>
 <li><a href="/docs/builds/voiceclaw/">VoiceClaw: a phone agent</a></li>
 </ul>
 </details>
@@ -283,7 +282,7 @@
   <div class="kicker">Extending Claude Code</div>
   <h1>settings.json and permissions config</h1>
   <p class="doc-lead">The settings hierarchy, allow and deny rules, env vars, hooks wiring, and what goes in user, project and local files.</p>
-  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">2026-10-05</time></span><span aria-hidden="true">·</span><span>5 min read</span></p>
+  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">October 5, 2026</time></span><span aria-hidden="true">·</span><span>5 min read</span></p>
   <div class="prose">
 <p><code>CLAUDE.md</code> talks to the model. <code>settings.json</code> configures the harness around it: what the agent may do without asking, what it must never do, which hooks run, which environment variables are set. The model can ignore a sentence in CLAUDE.md. It can't ignore a deny rule. This article covers where settings live, how they combine, a safe starter file, and the one lesson that cost me the most: every setting needs exactly one owner.</p>
 <h2 id="where-settings-live"><a class="anchor" href="#where-settings-live" aria-hidden="true" tabindex="-1">#</a>Where settings live</h2>

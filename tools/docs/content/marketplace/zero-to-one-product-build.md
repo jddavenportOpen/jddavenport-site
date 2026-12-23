@@ -8,7 +8,7 @@ updated: 2026-11-09
 sources: ["https://github.com/ai-foundry-byu/foundry-marketplace/blob/main/SDLC.md"]
 ---
 
-Agents build fast. They also build the wrong thing fast. This workflow makes them write down what "right" means first, then checks the build against it. It is the Foundry SDLC, the same eight stages our student builders run on client work.
+Agents build fast. They also build the wrong thing fast. This workflow makes them write down what "right" means first, then checks the build against it. It's the Foundry SDLC, the same eight stages our builders run on client work.
 
 ## What you install
 

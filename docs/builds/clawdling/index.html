@@ -71,7 +71,7 @@
 </ul>
 <p class="tree-group">#2 Agent tracing</p>
 <ul>
-<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals: a deep dive for aspiring AI PMs</a></li>
+<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals for AI PMs</a></li>
 </ul>
 <p class="tree-group">#3 Building and judgment</p>
 <ul>
@@ -235,7 +235,6 @@
 <li><a href="/docs/builds/openbudget/">OpenBudget: a self-hosted budget app</a></li>
 <li><a href="/docs/builds/harnessview/">harnessview: see your harness</a></li>
 <li><a href="/docs/builds/clawdling/" aria-current="page">Clawdling: the open engine</a></li>
-<li><a href="/docs/builds/recruit-copilot/">recruit-copilot: a job search as a verification problem</a></li>
 <li><a href="/docs/builds/voiceclaw/">VoiceClaw: a phone agent</a></li>
 </ul>
 </details>
@@ -283,7 +282,7 @@
   <div class="kicker">Open source</div>
   <h1>Clawdling: the open engine</h1>
   <p class="doc-lead">The open-source, bring-your-own-key personal AI OS engine extracted from my private system, and what it leaves out.</p>
-  <p class="doc-meta"><span>Updated <time datetime="2026-11-22">2026-11-22</time></span><span aria-hidden="true">·</span><span>7 min read</span></p>
+  <p class="doc-meta"><span>Updated <time datetime="2026-11-22">November 22, 2026</time></span><span aria-hidden="true">·</span><span>7 min read</span></p>
   <div class="prose">
 <p>Clawdling is the open-source version of the idea behind my private system: a personal AI cockpit you run on your own machine, with your own key, where the agents act on your tasks and memory instead of just chatting. It's at <a href="https://github.com/jddavenportOpen/clawdling" target="_blank" rel="noopener">jddavenportOpen/clawdling</a>, licensed AGPL-3.0, and it's the engine under Clawdascended, a hosted product I'm building that is still early.</p>
 <p>My private system can't be open-sourced. It runs my actual life and work, and it's wired into my accounts and machines throughout. Clawdling is what you get when you rebuild the useful core so a stranger can run it from a fresh clone. This page covers what's in it, what's deliberately not, and the bugs that only showed up when I tested it as a stranger.</p>
@@ -329,10 +328,10 @@ make domain ID=health LABEL=Health BLURB=&quot;Training, food, and sleep&quot;</
 <p>All fixed the same day. Before every publish, an export pipeline runs a leak gate over the tree. In September it caught internal system names in public code comments and a few high-entropy test secrets that looked real enough to alarm a scanner. Both were cleaned before they went out.</p>
 <h2 id="where-it-stands"><a class="anchor" href="#where-it-stands" aria-hidden="true" tabindex="-1">#</a>Where it stands</h2>
 <p>Alpha, verified end to end for chat, tools, panes, pane history across a restart, and headless workers, with honest gaps written down. Some domain dashboards aren't wired for a fresh install and render empty. If you want an assistant that does things, keeps its data on your disk, and has you pay Anthropic directly, it's a real starting point. If you want it hosted and managed, that's what Clawdascended is for, when it's ready.</p>
-<p><strong>Next:</strong> <a href="/docs/builds/recruit-copilot/">recruit-copilot: a job search as a verification problem</a></p>
+<p><strong>Next:</strong> <a href="/docs/builds/voiceclaw/">VoiceClaw: a phone agent</a></p>
   </div>
   
-  <nav class="prev-next" aria-label="Previous and next"><a class="pn pn-prev" href="/docs/builds/harnessview/" rel="prev"><span class="pn-dir">← Previous</span><span class="pn-title">harnessview: see your harness</span></a><a class="pn pn-next" href="/docs/builds/recruit-copilot/" rel="next"><span class="pn-dir">Next →</span><span class="pn-title">recruit-copilot: a job search as a verification problem</span></a></nav>
+  <nav class="prev-next" aria-label="Previous and next"><a class="pn pn-prev" href="/docs/builds/harnessview/" rel="prev"><span class="pn-dir">← Previous</span><span class="pn-title">harnessview: see your harness</span></a><a class="pn pn-next" href="/docs/builds/voiceclaw/" rel="next"><span class="pn-dir">Next →</span><span class="pn-title">VoiceClaw: a phone agent</span></a></nav>
 </article>
 </main>
 <aside class="docs-toc" aria-label="On this page"><div class="toc-inner"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#what-you-ll-learn">What you&#x27;ll learn</a></li><li class="toc-l2"><a href="#three-modes">Three modes</a></li><li class="toc-l2"><a href="#install">Install</a></li><li class="toc-l3"><a href="#what-it-costs">What it costs</a></li><li class="toc-l2"><a href="#what-it-leaves-out">What it leaves out</a></li><li class="toc-l2"><a href="#extracting-the-core-meant-rebuilding-it">Extracting the core meant rebuilding it</a></li><li class="toc-l2"><a href="#what-testing-as-a-stranger-found">What testing as a stranger found</a></li><li class="toc-l3"><a href="#a-false-caveat-public-for-70-days">A false caveat, public for 70 days</a></li><li class="toc-l3"><a href="#a-child-that-inherited-the-wrong-identity">A child that inherited the wrong identity</a></li><li class="toc-l3"><a href="#the-cold-clone-pass">The cold-clone pass</a></li><li class="toc-l2"><a href="#where-it-stands">Where it stands</a></li></ul></div></aside>

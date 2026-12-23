@@ -47,7 +47,6 @@ Things you can drop into your own Claude Code setup.
 |---|---|---|
 | [resume-grader](https://github.com/jddavenportOpen/resume-grader) | One Claude call scores any resume against any job on a six-dimension rubric | [Build your own resume grader](/docs/builds/resume-grader/) |
 | [vc-job-board](https://github.com/jddavenportOpen/vc-job-board) | The job board behind the BYU AI Foundry jobs page: venture portfolio roles, twice-daily ingest, resume matching | [The BYU AI Foundry](/docs/builds/byu-ai-foundry/) |
-| [recruit-copilot](https://github.com/jddavenportOpen/recruit-copilot) | A job search as a verification problem: one experience bank, tailored resumes proven machine-readable, no auto-apply | [recruit-copilot](/docs/builds/recruit-copilot/) |
 | [openbudget](https://github.com/jddavenportOpen/openbudget) | Self-hosted envelope budgeting with read-only bank sync through SimpleFIN | [OpenBudget](/docs/builds/openbudget/) |
 | [bookjd](https://github.com/jddavenportOpen/bookjd) | A self-hosted booking app, your own Calendly: real calendar availability, optional payment, both calendars updated | No article yet |
 | [jddavenport-site](https://github.com/jddavenportOpen/jddavenport-site) | Source for jddavenport.com | [About these docs](/docs/reference/about-these-docs/) |

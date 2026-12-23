@@ -110,4 +110,4 @@ All fixed the same day. Before every publish, an export pipeline runs a leak gat
 
 Alpha, verified end to end for chat, tools, panes, pane history across a restart, and headless workers, with honest gaps written down. Some domain dashboards aren't wired for a fresh install and render empty. If you want an assistant that does things, keeps its data on your disk, and has you pay Anthropic directly, it's a real starting point. If you want it hosted and managed, that's what Clawdascended is for, when it's ready.
 
-**Next:** [recruit-copilot: a job search as a verification problem](/docs/builds/recruit-copilot/)
+**Next:** [VoiceClaw: a phone agent](/docs/builds/voiceclaw/)

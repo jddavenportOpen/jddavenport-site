@@ -43,8 +43,8 @@ class Refresh(unittest.TestCase):
         rs.refresh(FEED, self.dir)
         brain, showcase = self.pages()
         for page in (brain, showcase):
-            self.assertIn("Snapshot · 2099-01-02</span>", page)
-            self.assertIn("the snapshot from 2099-01-02", page)
+            self.assertIn("Snapshot · January 2, 2099</span>", page)
+            self.assertIn("the snapshot from January 2, 2099", page)
         self.assertIn('<b data-k="spec">36</b>', brain)  # python-package + skill-backed + unclassified
         self.assertIn('<b data-k="jobs">300</b>', brain)
         self.assertIn('<b data-k="turns">7,777</b>', brain)

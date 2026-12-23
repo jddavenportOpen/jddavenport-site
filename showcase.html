@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Showcase · JD Davenport · Founder &amp; Managing Director, BYU AI Foundry</title>
+<title>Showcase · JD Davenport · Managing Director - Lead PM, BYU AI Foundry</title>
 <meta name="description" content="A live map of my own agent system, the open-source pieces I pulled out of it, and links to shipped work. I founded and run the BYU AI Foundry.">
 <meta name="theme-color" content="#FFFBF6">
 <link rel="canonical" href="https://jddavenport.com/showcase">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jddavenport.com/showcase">
-<meta property="og:title" content="JD Davenport · Founder &amp; Managing Director, BYU AI Foundry · Showcase">
+<meta property="og:title" content="JD Davenport · Managing Director - Lead PM, BYU AI Foundry · Showcase">
 <meta property="og:description" content="Everything on this page links to something real: a running system, code you can clone, or a live app.">
 <meta property="og:image" content="https://jddavenport.com/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JD Davenport · Founder &amp; Managing Director, BYU AI Foundry · Showcase">
+<meta name="twitter:title" content="JD Davenport · Managing Director - Lead PM, BYU AI Foundry · Showcase">
 <meta name="twitter:description" content="Everything on this page links to something real: a running system, code you can clone, or a live app.">
 <meta name="twitter:image" content="https://jddavenport.com/images/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,7 +268,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
 <section class="dawn" data-stage="dawn" aria-labelledby="hero-h">
 <div class="wrap hero">
  <div class="hero-id"><img src="/images/jd-160.jpg" width="56" height="56" alt="JD Davenport"><span class="eyebrow">Showcase</span></div>
- <h1 id="hero-h">JD Davenport<span class="role">Founder &amp; Managing Director, BYU AI Foundry</span></h1>
+ <h1 id="hero-h">JD Davenport<span class="role">Managing Director - Lead PM, BYU AI Foundry</span></h1>
  <p class="tagline"><strong>Everything on this page links to something real.</strong></p>
  <div class="ctas">
   <a class="btn p" href="https://book.jddavenport.com">Book time with me</a>
@@ -289,7 +289,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
     <div class="kicker">01 · Live system view</div>
     <h2 id="system-h">The AI operating system I run my work on</h2>
    </div>
-   <span id="live-chip" class="chip"><span class="dot"></span><span id="chip-text">Snapshot · 2026-12-16</span></span>
+   <span id="live-chip" class="chip"><span class="dot"></span><span id="chip-text">Snapshot · December 16, 2026</span></span>
   </div>
   <p class="lede">My own agent system. I started building it in February 2026 and have built 100+ agents for it. One orchestrator hands out work and a durable job queue holds it. Email or messages to other people pass one gate that waits for my yes by default, apart from three narrow approvals I signed. It runs on a schedule on a Mac mini and republishes its own inventory when it ships.</p>
 
@@ -324,7 +324,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
     </div>
    </div>
   </div>
-  <p class="fine">The map is drawn by hand from the running system: component names are real, hostnames and credentials are left out. The counts load live from <a href="/api/metrics">/api/metrics</a>, a server-side filter over the inventory the system republishes on its own. It forwards numbers only, never names or contents. If that request fails you see the snapshot from 2026-12-16.</p>
+  <p class="fine">The map is drawn by hand from the running system: component names are real, hostnames and credentials are left out. The counts load live from <a href="/api/metrics">/api/metrics</a>, a server-side filter over the inventory the system republishes on its own. It forwards numbers only, never names or contents. If that request fails you see the snapshot from December 16, 2026.</p>
  </div>
 </section>
 
@@ -333,7 +333,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
   <div class="kicker">02 · Projects</div>
   <h2>Code you can clone</h2>
   <p class="lede">Pieces I pulled out of the system above so other people can run them. The rest are on <a href="/projects">/projects</a>.</p>
-  <div class="cards"><a class="card" href="https://github.com/jddavenportOpen/agent-safety-case-study"><div class="card-top"><h3>agent-safety-case-study</h3><span class="lang">Case study · MIT</span></div><p>What I let my AI agents do in my work and life, what broke, and what I changed after each incident.</p><p class="why"><span>Why it exists</span>Start here. Every guard on this page came out of an incident written up in it.</p><span class="go">github.com/jddavenportOpen/agent-safety-case-study ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/clawdling"><div class="card-top"><h3>clawdling</h3><span class="lang">JavaScript · AGPL-3.0</span></div><p>Run several Claude Code projects at once. When an agent says done, you see the test that ran after its last edit, or a flag that nobody checked.</p><p class="why"><span>Why it exists</span>The hardest part of agent development is organization. I wanted to run a lot of Claude Code sessions at once without getting lost.</p><span class="go">github.com/jddavenportOpen/clawdling ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/ccstitch"><div class="card-top"><h3>ccstitch</h3><span class="lang">Python · stdlib</span></div><p>A local trace viewer for Claude Code. It repairs the orphaned spans from claude-code#99607 and nests claude -p runs under the tool call that started them.</p><p class="why"><span>Why it exists</span>I hit this gap running Claude Code headless.</p><span class="go">github.com/jddavenportOpen/ccstitch ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/claude-code-behavior-specs"><div class="card-top"><h3>claude-code-behavior-specs</h3><span class="lang">Specs + repro scripts</span></div><p>Three Claude Code CLI bugs I hit running agents headless. Each has a repro script and the workaround I shipped.</p><p class="why"><span>Why it exists</span>So the bugs I hit come with a repro anyone can run.</p><span class="go">github.com/jddavenportOpen/claude-code-behavior-specs ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/warden"><div class="card-top"><h3>warden</h3><span class="lang">Python · zero dependencies</span></div><p>Lets an agent fix things on its own only when the fix can be undone and a check proves it worked. Rolls back on failure. 28 offline tests.</p><p class="why"><span>Why it exists</span>Every fix has to come with a working undo, or warden won't run it.</p><span class="go">github.com/jddavenportOpen/warden ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/recruit-copilot"><div class="card-top"><h3>recruit-copilot</h3><span class="lang">Claude Code plugin</span></div><p>A Claude Code plugin for a job search. It tailors a resume for each posting, checks the PDF a machine will read, and never submits.</p><p class="why"><span>Why it exists</span>Truthfully I hate filling in job applications. One bad auto-submit to a company you care about burns your shot there.</p><span class="go">github.com/jddavenportOpen/recruit-copilot ↗</span></a></div>
+  <div class="cards"><a class="card" href="https://github.com/jddavenportOpen/agent-safety-case-study"><div class="card-top"><h3>agent-safety-case-study</h3><span class="lang">Case study · MIT</span></div><p>What I let my AI agents do in my work and life, what broke, and what I changed after each incident.</p><p class="why"><span>Why it exists</span>Start here. Every guard on this page came out of an incident written up in it.</p><span class="go">github.com/jddavenportOpen/agent-safety-case-study ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/clawdling"><div class="card-top"><h3>clawdling</h3><span class="lang">JavaScript · AGPL-3.0</span></div><p>Run several Claude Code projects at once. When an agent says done, you see the test that ran after its last edit, or a flag that nobody checked.</p><p class="why"><span>Why it exists</span>The hardest part of agent development is organization. I wanted to run a lot of Claude Code sessions at once without getting lost.</p><span class="go">github.com/jddavenportOpen/clawdling ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/ccstitch"><div class="card-top"><h3>ccstitch</h3><span class="lang">Python · stdlib</span></div><p>A local trace viewer for Claude Code. It repairs the orphaned spans from claude-code#99607 and nests claude -p runs under the tool call that started them.</p><p class="why"><span>Why it exists</span>I hit this gap running Claude Code headless.</p><span class="go">github.com/jddavenportOpen/ccstitch ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/claude-code-behavior-specs"><div class="card-top"><h3>claude-code-behavior-specs</h3><span class="lang">Specs + repro scripts</span></div><p>Three Claude Code CLI bugs I hit running agents headless. Each has a repro script and the workaround I shipped.</p><p class="why"><span>Why it exists</span>So the bugs I hit come with a repro anyone can run.</p><span class="go">github.com/jddavenportOpen/claude-code-behavior-specs ↗</span></a><a class="card" href="https://github.com/jddavenportOpen/warden"><div class="card-top"><h3>warden</h3><span class="lang">Python · zero dependencies</span></div><p>Lets an agent fix things on its own only when the fix can be undone and a check proves it worked. Rolls back on failure. 28 offline tests.</p><p class="why"><span>Why it exists</span>Every fix has to come with a working undo, or warden won't run it.</p><span class="go">github.com/jddavenportOpen/warden ↗</span></a><a class="card" href="/docs/builds/plaud-voice-notes/"><div class="card-top"><h3>Plaud voice-note pipeline</h3><span class="lang">Build write-up</span></div><p>I carry a Plaud recorder. Each recording gets transcribed on my own machine, then action items go to my task lists, people to my CRM and context to my notes.</p><span class="go">jddavenport.com/docs/builds/plaud-voice-notes</span></a></div>
  </div>
 </section>
 
@@ -377,7 +377,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
     <div class="foot">
       <div>
         <div class="who">JD Davenport</div>
-        <p>Founder &amp; Managing Director, BYU AI Foundry</p>
+        <p>Managing Director - Lead PM, BYU AI Foundry</p>
         <p><a class="tap" href="mailto:me@jddavenport.com">me@jddavenport.com</a></p>
         <p>One static HTML file: no framework, no tracking. <a class="tap" href="https://github.com/jddavenportOpen/jddavenport-site/blob/main/showcase.html">View source</a></p>
       </div>
@@ -452,6 +452,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
   for(var i=0;i<v.length;i++){var y=Math.max(1.5,26*v[i]/m);h+='<rect x="'+(i*4)+'" y="'+(28-y).toFixed(1)+'" width="3" height="'+y.toFixed(1)+'" rx="1"/>'}
   document.getElementById('spark').innerHTML=h;
  }
+ var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];function longDate(d){var p=String(d).split('-');return p.length===3?MO[+p[1]-1]+' '+(+p[2])+', '+p[0]:d}
  var chip=document.getElementById('live-chip'),ct=document.getElementById('chip-text');
  var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},6000);
  fetch('/api/metrics',{signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
@@ -464,7 +465,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
   var t=new Date(lu+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);
   var days=Math.round((n-t)/864e5);
   if(!isNaN(days)&&days<=2){chip.className='chip live';ct.textContent='Live · published '+(days<=0?'today':days===1?'yesterday':'2 days ago')}
-  else if(lu){ct.textContent='Published by the system · '+lu}
+  else if(lu){ct.textContent='Published by the system · '+longDate(lu)}
  }).catch(function(){});
 })();
 </script>

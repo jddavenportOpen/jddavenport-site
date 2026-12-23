@@ -274,18 +274,17 @@ export function HeroReplay({
   // em dash (JD's house style bans them): a period, not a dash.
   const nightCount = stage?.opensAtNight ? win?.sessions : comp?.sessions;
   const dayCount = stage?.opensAtNight ? comp?.sessions : win?.sessions;
-  const headline = hasStage
-    ? ((nightCount ?? 0) > (dayCount ?? 0)
-      ? 'The org works around the clock. Most of it while I sleep.'
-      : 'The org works around the clock. Day and night.')
-    : 'The org works around the clock.';
+  // JD 2026-12-23: no slogan headline ("The org works around the clock. ...").
+  // The stat row under the stage says what happened, in numbers.
+  void nightCount; void dayCount; void hasStage;
+  const headline: string | null = null;
   return (
     <section className={`${s.hero} viz-surface`} ref={scopeRef} aria-label="Yesterday, replayed" data-testid="showcase-hero"
       data-tree={showTree || undefined}>
       <div className={s.intro}>
         <div className={s.claim}>
           <p className={s.kicker}>{hasStage ? 'Yesterday, replayed' : 'A recorded day'}</p>
-          <h2 className={s.headline}>{headline}</h2>
+          {headline && <h2 className={s.headline}>{headline}</h2>}
         </div>
         <div className={s.liveBlock}>
           {since && (

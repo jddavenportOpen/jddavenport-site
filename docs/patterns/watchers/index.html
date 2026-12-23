@@ -71,7 +71,7 @@
 </ul>
 <p class="tree-group">#2 Agent tracing</p>
 <ul>
-<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals: a deep dive for aspiring AI PMs</a></li>
+<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals for AI PMs</a></li>
 </ul>
 <p class="tree-group">#3 Building and judgment</p>
 <ul>
@@ -235,7 +235,6 @@
 <li><a href="/docs/builds/openbudget/">OpenBudget: a self-hosted budget app</a></li>
 <li><a href="/docs/builds/harnessview/">harnessview: see your harness</a></li>
 <li><a href="/docs/builds/clawdling/">Clawdling: the open engine</a></li>
-<li><a href="/docs/builds/recruit-copilot/">recruit-copilot: a job search as a verification problem</a></li>
 <li><a href="/docs/builds/voiceclaw/">VoiceClaw: a phone agent</a></li>
 </ul>
 </details>
@@ -283,7 +282,7 @@
   <div class="kicker">Loops and schedules</div>
   <h1>Watchers: condition until it fires</h1>
   <p class="doc-lead">A watcher checks one condition on a cadence, pings once when it is true, then stops. Expiry is mandatory. Here&#x27;s how to build one.</p>
-  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">2026-10-05</time></span><span aria-hidden="true">·</span><span>5 min read</span></p>
+  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">October 5, 2026</time></span><span aria-hidden="true">·</span><span>5 min read</span></p>
   <div class="prose">
 <p>A watcher answers one question on a schedule: is this true yet? When the answer turns yes, it sends one message and stops. It never pings twice for the same trigger, and it never runs forever. That's the whole primitive, and it fills the gap between cron (durable but dumb) and a session loop (smart but dies with the session).</p>
 <p>I built mine in June 2026 because agents kept writing "I'll watch for the reply" into chat, and a chat can't watch anything.</p>

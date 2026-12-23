@@ -71,7 +71,7 @@
 </ul>
 <p class="tree-group">#2 Agent tracing</p>
 <ul>
-<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals: a deep dive for aspiring AI PMs</a></li>
+<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals for AI PMs</a></li>
 </ul>
 <p class="tree-group">#3 Building and judgment</p>
 <ul>
@@ -235,7 +235,6 @@
 <li><a href="/docs/builds/openbudget/">OpenBudget: a self-hosted budget app</a></li>
 <li><a href="/docs/builds/harnessview/">harnessview: see your harness</a></li>
 <li><a href="/docs/builds/clawdling/">Clawdling: the open engine</a></li>
-<li><a href="/docs/builds/recruit-copilot/">recruit-copilot: a job search as a verification problem</a></li>
 <li><a href="/docs/builds/voiceclaw/">VoiceClaw: a phone agent</a></li>
 </ul>
 </details>
@@ -283,7 +282,7 @@
   <div class="kicker">Interfaces and tools</div>
   <h1>Talking to it from your phone</h1>
   <p class="doc-lead">Telegram as the first control plane, a write-ahead journal so no message is dropped, and an iMessage channel for the assistant.</p>
-  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">2026-10-05</time></span><span aria-hidden="true">·</span><span>5 min read</span></p>
+  <p class="doc-meta"><span>Updated <time datetime="2026-10-05">October 5, 2026</time></span><span aria-hidden="true">·</span><span>5 min read</span></p>
   <div class="prose">
 <p>Most of the time I'm not at a desk, so most of the time I reach the system from my phone. There are three doors: Telegram, which reaches the CEO agent; iMessage, which reaches the assistant; and the cockpit's iPhone app, which shows every live session. This article covers the two chat doors, because they're where the hard reliability problems were. The cockpit has <a href="/docs/nerve-center/the-cockpit/">its own article</a>.</p>
 <p>The one-line version: a message I send has to be written to disk before the system admits it received it, and it counts as answered only when the reply is confirmed delivered. Everything else follows from those two rules.</p>

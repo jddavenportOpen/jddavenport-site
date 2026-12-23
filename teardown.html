@@ -138,7 +138,7 @@ footer{background:var(--night);color:var(--n-muted);border-top:1px solid var(--n
     <h1>How I run my own agent system</h1>
     <div class="byline">
       <span>JD DAVENPORT</span>
-      <span>UPDATED 2026-11-22</span>
+      <span>UPDATED DECEMBER 23, 2026</span>
       <span>~7 MIN READ</span>
     </div>
 
@@ -240,7 +240,7 @@ footer{background:var(--night);color:var(--n-muted);border-top:1px solid var(--n
 
     <h2>Failure 1: one restart killed 12 sessions at once</h2>
     <p>Every agent session runs as a child of the supervising daemon. One agent restarted that daemon with a raw process-manager command instead of the guarded reload script. The OS killed the whole process group. All 12 live sessions died within the same two seconds, including the one that sent the command.</p>
-    <p>The rule lived in a doc, and an agent restarted the service anyway. The safety check sat inside one script, and nothing stopped an agent from going around the script. An agent in a hurry takes the shortest path. I should have expected that.</p>
+    <p>The rule lived in a doc, and an agent restarted the service anyway. The safety check sat inside one script, and nothing stopped an agent from going around the script. I had guarded the reload script and left the raw restart command open. I should have expected that.</p>
     <p>Now a hook blocks that command before it runs. The reload scripts refuse to run while sessions are live, and if you force one it prints the sessions that would die. A detector also watches for several sessions dying at once and names the session and command behind it within five minutes. The postmortem is a file in the repo.</p>
 
     <h2>Failure 2: a stale phone tab brought dead sessions back</h2>
@@ -259,12 +259,12 @@ footer{background:var(--night);color:var(--n-muted);border-top:1px solid var(--n
     <p>The reviewers are agents too. I pick what gets built, set the tests it has to pass, and check it by using it.</p>
     <p>The bug-fixing agent works the same way. It fixes a bug in an isolated worktree, proves it with a test that fails before the fix and passes after, and stops at a gate. I open-sourced it as <a href="https://github.com/jddavenportOpen/claude-bug-squash" target="_blank" rel="noopener">claude-bug-squash</a>. It won't merge unless you turn that on.</p>
 
-    <h2>What it costs</h2>
-    <p>One heavy build session ran $34.67 across 201 model calls. Another ran $32.13 across 188. Those are list prices. I pay a flat monthly plan, so the figures measure how much work went through the models, and a rote job like formatting a status report costs pennies on a small model.</p>
+    <h2>Work volume through the system, list-price equivalent</h2>
+    <p>One heavy build session came to $34.67 at list prices across 201 model calls. Another came to $32.13 across 188. I pay a flat monthly plan. These numbers measure how much work went through the models.</p>
     <p>I put the expensive models on building and review and the cheap ones on rote work. Local models handle bulk extraction where privacy matters more than quality. Every run logs its cost in the same tables as everything else.</p>
 
     <h2>What goes out under my name</h2>
-    <p>Every email or message my agents send to another person passes one gate. By default it waits for my yes on the exact text. I've signed three narrow standing approvals: rescheduling AI Foundry check-ins with the teams, outreach for a case competition the Foundry runs, and cold email for AgentTree, a side project. AgentTree sends from its own domains, with my name on it. Each approval has a cap and a kill switch.</p>
+    <p>Every email or message my agents send to another person passes one gate. By default it waits for my yes on the exact text. I've signed three narrow standing approvals: rescheduling AI Foundry check-ins with the teams, outreach for a case competition the Foundry runs, and cold email for AgentTree, a side project. Each approval has a cap and a kill switch. Recruiting outreach also goes out inside limits I set.</p>
     <p>For email, the gate is one chokepoint that refuses to send without a single-use approval token. There's also a freeze switch I can hit from my phone. I built it this way after an audit found several paths that could have sent email without my approval. Agents had added them for convenience. None were malicious. All of them are closed, and the same kind of hook that guards restarts now guards sends.</p>
 
     <h2>If you are building one of these</h2>
@@ -277,18 +277,18 @@ footer{background:var(--night);color:var(--n-muted);border-top:1px solid var(--n
     </ul>
 
     <div class="addendum">
-      <div class="addendum-date">A note on numbers · 2026-11-22</div>
+      <div class="addendum-date">A note on numbers</div>
       <p>The counts on <a href="/brain">the live brain</a> come from an inventory the system writes about itself. Nobody types them.</p>
     </div>
 
     <div class="footer-cta">
       <h3>Who wrote this</h3>
-      <p>I'm JD Davenport. I founded and run the BYU AI Foundry, and I'm an MBA candidate at BYU Marriott. Before that I was a Principal PM at National Grid, where I grew an internal cloud services platform from $2M to $20M+ a year in chargeback. In summer 2026 I was in Siemens' XPS Leadership Program and built Spark AI, an internal tool that installs a library of Claude Code agents. I'm looking for AI Product Manager roles.</p>
+      <p>I'm JD Davenport. I founded and run the BYU AI Foundry, and I graduated from BYU Marriott with my MBA in December 2026. Before that I was a Principal PM at National Grid, where I grew an internal cloud services platform from $2M to $20M+ a year in chargeback. In 2026 I built Spark AI at Siemens, with an eval for each of its agents and skills. I'm looking for AI Product Manager roles. Available to start now.</p>
       <a href="/" class="btn btn-primary">Full site →</a>
       <a href="https://github.com/jddavenportOpen/agent-safety-case-study" target="_blank" rel="noopener" class="btn btn-outline">Agent safety case study ↗</a>
       <a href="mailto:me@jddavenport.com" class="btn btn-outline">me@jddavenport.com</a>
     </div>
-    <p class="hire">Hiring an AI PM? <a href="/resume.pdf">Resume (PDF)</a> · <a href="mailto:me@jddavenport.com?subject=AI%20PM%20role">me@jddavenport.com</a></p>
+    <p class="hire"><a href="/resume.pdf">Resume (PDF)</a> · <a href="mailto:me@jddavenport.com?subject=AI%20PM%20role">me@jddavenport.com</a></p>
   </div>
 </article>
 

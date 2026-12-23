@@ -740,8 +740,14 @@ def breadcrumb(items: list[tuple[str, str | None]]) -> str:
     return f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>{"".join(out)}</ol></nav>'
 
 
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December")
+
+
 def fmt_date(d: str) -> str:
-    return d
+    """YYYY-MM-DD -> "November 22, 2026". Site rule: no numeric dates in copy."""
+    y, m, day = (int(x) for x in d.split("-"))
+    return f"{MONTHS[m - 1]} {day}, {y}"
 
 
 def article_page(a: Article, sec: Section, sections: list[Section], prev: Article | None, nxt: Article | None) -> str:
@@ -860,7 +866,7 @@ START_FIVE = [
     ("/docs/field-notes/building-in-public/",
      "The over-claims I caught in my own posts, and the rules I use now so a public number stays true."),
     ("/docs/nerve-center/the-story/",
-     "From a chat bot in early 2026 to the system I run now, in three phases. The best weeks deleted more than they added."),
+     "I started with chat bots in early 2026 and added scheduled jobs in April. Here's how it grew into the system I run now."),
     ("/docs/patterns/governance-charter/",
      "The charter my agents work under. Every rule that mattered ended up needing a hook, a gate or a detector behind it."),
     ("/docs/fundamentals/claude-md/",
@@ -936,7 +942,7 @@ def landing_page(sections: list[Section]) -> str:
     <p class="landing-sub">They're for people who build with Claude Code. New to it? Begin with <a href="/docs/start-here/">Start here</a>. Already running agents? Read the five pages below first.</p>
     <p class="landing-count"><strong>I've built 100+ agents.</strong> An agent here means a named Claude Code session or scheduled job with its own instructions. One user: me. I write these pages with agents. They draft from my notes and logs, and every draft has to pass rules I set (<a href="/docs/reference/about-these-docs/">how these docs are written</a>).</p>
     {search_box("landing")}
-    <p class="landing-meta mono">{total} articles · {len(live)} sections · updated {max((a.updated for s in live for a in s.articles), default="")}</p>
+    <p class="landing-meta mono">{total} articles · {len(live)} sections · updated {fmt_date(max((a.updated for s in live for a in s.articles), default="2026-10-05"))}</p>
   </section>
   <section class="start-five" aria-labelledby="five-title">
     <div class="kicker">Start with these five</div>

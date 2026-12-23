@@ -71,7 +71,7 @@
 </ul>
 <p class="tree-group">#2 Agent tracing</p>
 <ul>
-<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals: a deep dive for aspiring AI PMs</a></li>
+<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals for AI PMs</a></li>
 </ul>
 <p class="tree-group">#3 Building and judgment</p>
 <ul>
@@ -235,7 +235,6 @@
 <li><a href="/docs/builds/openbudget/">OpenBudget: a self-hosted budget app</a></li>
 <li><a href="/docs/builds/harnessview/">harnessview: see your harness</a></li>
 <li><a href="/docs/builds/clawdling/">Clawdling: the open engine</a></li>
-<li><a href="/docs/builds/recruit-copilot/">recruit-copilot: a job search as a verification problem</a></li>
 <li><a href="/docs/builds/voiceclaw/">VoiceClaw: a phone agent</a></li>
 </ul>
 </details>
@@ -283,7 +282,7 @@
   <div class="kicker">Keeping it running</div>
   <h1>Watchdogs: liveness is work completed</h1>
   <p class="doc-lead">Catch-up after reboots, stale-job alerts, death-cluster detection, auto-unwedging, and the memory breaker that ended a kernel-panic loop.</p>
-  <p class="doc-meta"><span>Updated <time datetime="2026-11-22">2026-11-22</time></span><span aria-hidden="true">·</span><span>8 min read</span></p>
+  <p class="doc-meta"><span>Updated <time datetime="2026-11-22">November 22, 2026</time></span><span aria-hidden="true">·</span><span>8 min read</span></p>
   <div class="prose">
 <p>The most dangerous state in an agent system isn't down. It's alive and wedged: the process is up, the port answers, the health check is green, and no work is happening. Uptime checks are blind to that state by construction. So every watchdog in my system asks one question: did you do work? Not: are you running?</p>
 <p>The watchdog layer is designed on the assumption that every layer above it will eventually lie about its own health. This page is the set of detectors I run, the incident behind each one, and the pattern you can copy.</p>

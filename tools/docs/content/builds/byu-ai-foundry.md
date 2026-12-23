@@ -1,6 +1,6 @@
 ---
 title: "The BYU AI Foundry"
-description: "The program I founded at BYU Marriott where student builders ship production AI for real clients, and the systems behind it."
+description: "The program I founded at BYU Marriott, where I've trained 30+ AI product builders, and the systems behind it."
 section: builds
 group: "School and work"
 order: 130
@@ -8,13 +8,13 @@ updated: 2026-11-22
 sources: ["learn/tier-3/i2-byu-ai-foundry.mdx"]
 ---
 
-The BYU AI Foundry is the program I founded at BYU Marriott so students get real reps building and shipping with AI agents instead of only studying them. It's an experiential learning program of the business school: student builders take on real projects and ship production software. The public site is [aifoundry.byu.edu](https://aifoundry.byu.edu), and its tagline says it plainly: student-built, production-grade, AI-native.
+The BYU AI Foundry is the program I founded at BYU Marriott so students get real reps building and shipping with AI agents instead of only studying them. It's an experiential learning program of the business school: builders take on real projects and ship software. The public site is [aifoundry.byu.edu](https://aifoundry.byu.edu).
 
 This page covers what the Foundry is, what's public, and the parts of my own system that support it. It stays inside what the Foundry's site already says. The people and the client work belong to the program, not to these docs.
 
 ## What the program does
 
-The Foundry's [about page](https://aifoundry.byu.edu/about) describes about 30 students from a range of disciplines as of October 2026, working in small "velocity pods" matched to what a project needs. I'm the Managing Director.
+Builders come from a range of disciplines and work in small teams matched to what a project needs. I'm Managing Director - Lead PM.
 
 The work falls into three kinds, per the site:
 

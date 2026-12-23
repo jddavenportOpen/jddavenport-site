@@ -184,9 +184,9 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
  <div class="wrap hero">
   <span class="eyebrow">Live agent graph</span>
   <h1 id="hero-h">The live brain</h1>
-  <p class="lede">Every dot is a real part of the AI operating system I run, counted live from the inventory it publishes about itself. <b>Names and data are hidden on purpose:</b> this shows the architecture, not the contents.</p>
+  <p class="lede">Every dot is a real part of the AI operating system I run, counted live from the inventory it publishes about itself. <b>Names and data are hidden on purpose.</b> I publish counts by category only.</p>
   <p class="lede">I've built 100+ agents for this system since February 2026. The counts below are only the agent definitions registered in the inventory today, and many of them are not in daily use.</p>
-  <span id="live-chip" class="chip"><span class="dot"></span><span id="chip-text">Snapshot · 2026-12-16</span></span>
+  <span id="live-chip" class="chip"><span class="dot"></span><span id="chip-text">Snapshot · December 16, 2026</span></span>
  </div>
 </section>
 
@@ -218,7 +218,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
    </div>
   </div>
  </div>
- <p class="fine">How this works: the page reads <a href="/api/metrics">/api/metrics</a>, a server-side filter over the inventory the system republishes whenever it ships. It forwards numbers only. No agent, skill or job name, and no content, ever reaches your browser. The dots are placed from those counts; the moving pulses illustrate the routing path (orchestrator, domain agent, bus, specialist) and are not a message feed. Sparklines: daily model activity and daily shipped-work log entries over the last 30 days. If the live request fails you see the snapshot from 2026-12-16.</p>
+ <p class="fine">How this works: the page reads <a href="/api/metrics">/api/metrics</a>, a server-side filter over the inventory the system republishes whenever it ships. It forwards numbers only. No agent, skill or job name, and no content, ever reaches your browser. The dots are placed from those counts; the moving pulses illustrate the routing path (orchestrator, domain agent, bus, specialist) and are not a message feed. Sparklines: daily model activity and daily shipped-work log entries over the last 30 days. If the inventory can't load, the graph uses the snapshot from December 16, 2026.</p>
  <div class="ctas"><a class="btn p" href="/showcase">See the full showcase</a><a class="btn o" href="https://book.jddavenport.com">Book time</a></div>
  </div>
 </section>
@@ -236,7 +236,7 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
     <div class="foot">
       <div>
         <div class="who">JD Davenport</div>
-        <p>Founder &amp; Managing Director, BYU AI Foundry</p>
+        <p>Managing Director - Lead PM, BYU AI Foundry</p>
         <p><a class="tap" href="mailto:me@jddavenport.com">me@jddavenport.com</a></p>
         <p>One static HTML file plus one serverless filter. <a class="tap" href="https://github.com/jddavenportOpen/jddavenport-site/blob/main/brain.html">View source</a></p>
       </div>
@@ -379,13 +379,14 @@ h1{font:400 clamp(2.45rem,1.4rem + 4.4vw,4.9rem)/1.03 var(--f-serif);letter-spac
  document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;visible?start():stop()}).observe(svg)}
  var c0=counts(SNAP);draw(c0);fillText(c0);start();
+ var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];function longDate(d){var p=String(d).split('-');return p.length===3?MO[+p[1]-1]+' '+(+p[2])+', '+p[0]:d}
  var chip=document.getElementById('live-chip'),ct=document.getElementById('chip-text');
  var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},6000);
  fetch('/api/metrics',{signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
   clearTimeout(to);if(!j||!j.structure||!j.structure.agents_by_kind)return;
   var c=counts(j);pool=[];stop();draw(c);fillText(c);start();
   var lu=j.as_of||'',t=new Date(lu+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);var days=Math.round((n-t)/864e5);
-  if(!isNaN(days)&&days<=2){chip.className='chip live';ct.textContent='Live · published '+(days<=0?'today':days===1?'yesterday':'2 days ago')}else if(lu){ct.textContent='Published by the system · '+lu}
+  if(!isNaN(days)&&days<=2){chip.className='chip live';ct.textContent='Live · published '+(days<=0?'today':days===1?'yesterday':'2 days ago')}else if(lu){ct.textContent='Published by the system · '+longDate(lu)}
  }).catch(function(){});
 })();
 </script>

@@ -7,7 +7,7 @@ updated: 2026-11-22
 sources: ["articles/mba-guide-product-management.mdx", "product-management/mba-full-time-pm-jobs.mdx", "product-management/mba-pm-internships.mdx"]
 ---
 
-An MBA is one of the most common ways into product management, and one of the most misunderstood. The cycle runs on two clocks at once, the comp numbers people quote are usually apples to oranges, and the thing that gets you hired is rarely a class. I'm a current BYU Marriott MBA candidate, class of 2027, and before the MBA I was a Principal PM. This is the guide I'd give a first-year on day one.
+An MBA is one of the most common ways into product management, and one of the most misunderstood. The cycle runs on two clocks at once, the comp numbers people quote are usually apples to oranges, and the thing that gets you hired is rarely a class. I graduated from BYU Marriott with my MBA in December 2026. Before the MBA I was a Principal PM at National Grid. This is the guide I'd give a first-year on day one.
 
 One promise up front: no company lists and no apply links. The old version of this page had both, dated May 2026, and they expired within weeks. Your career center and the companies' own pages are the only sources that stay current.
 
@@ -71,7 +71,7 @@ Cut every phrase that every other resume has: "cross-functional," "strategic thi
 
 **Lower value for PM specifically:** classes you'd take anyway for other reasons. Take them, just don't count on them to get you hired.
 
-The most valuable MBA experience for PM isn't a class. It's a project where you own the product decisions and ship something real to a real user. That conviction is why I founded the BYU AI Foundry at BYU Marriott: student builders shipping production AI for real clients. Whatever your school has like that, get into it. If it doesn't exist, start it.
+The most valuable MBA experience for PM isn't a class. It's a project where you own the product decisions and ship something real to a real user. That's why I founded the BYU AI Foundry at BYU Marriott. I've trained 30+ AI product builders there, and 12+ projects shipped through the BYU AI Foundry. Whatever your school has like that, get into it. If it doesn't exist, start it.
 
 ## The interview loop
 

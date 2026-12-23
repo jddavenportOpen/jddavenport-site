@@ -28,6 +28,15 @@ import snapshot from './v7/showcase/data/snapshot.json';
 import s from './v7/showcase/showcase.module.css';
 import p from './page.module.css';
 
+// Written-out date ("December 21, 2026"), fixed and non-locale so the server
+// render and the client re-render agree. Site rule: no numeric dates in copy.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+  'September', 'October', 'November', 'December'];
+function longDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : iso;
+}
+
 export default function Page() {
   const portraitPhone = useMedia(PORTRAIT_PHONE_MQ);
   const view = snapshot.view as any;
@@ -40,7 +49,7 @@ export default function Page() {
   // "updated N min ago" relative version is the header's FreshnessChip,
   // which defers to useEffect for exactly this reason.
   const bakedAtLabel = (snapshot as any).baked_at
-    ? `${new Date((snapshot as any).baked_at).toISOString().slice(0, 16).replace('T', ' ')} UTC` : '';
+    ? longDate(new Date((snapshot as any).baked_at).toISOString()) : '';
   const heroTree = useMemo(() => (view.tree ? { org: view.tree.org, hidden: view.tree.hidden } : null), [view.tree]);
   // bake.ts freezes ReplayView's two Maps (runTools, laneCells) as [k, v][]
   // arrays (JSON cannot carry a Map); reconstruct them here.
@@ -63,7 +72,7 @@ export default function Page() {
               (APPROVED-FACTS.json: national-grid.title = "Principal Product Manager",
               2022-2025), not invented. */}
           <span className={p.kicker}>
-            JD Davenport &middot; Principal PM, National Grid &middot; Founder &amp; Managing Director, BYU AI Foundry
+            JD Davenport &middot; AI Product Manager &middot; Managing Director - Lead PM, BYU AI Foundry
           </span>
           <a className={p.badge} href="https://book.jddavenport.com" data-testid="hero-book-cta">Book time</a>
         </div>
@@ -128,7 +137,7 @@ export default function Page() {
           )}
         </CardDeck>
         <p className={s.recruiterFoot} data-testid="recruiter-foot">
-          Counts and shapes only{view.as_of ? `, as of ${view.as_of}` : ''}. Built and run by one person.
+          Counts and shapes only{view.as_of ? `, as of ${longDate(view.as_of)}` : ''}. Built and run by one person.
         </p>
       </div>
     </div>

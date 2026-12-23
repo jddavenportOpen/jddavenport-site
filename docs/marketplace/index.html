@@ -71,7 +71,7 @@
 </ul>
 <p class="tree-group">#2 Agent tracing</p>
 <ul>
-<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals: a deep dive for aspiring AI PMs</a></li>
+<li><a href="/docs/ai-core-skills/agent-tracing/">Agent tracing and evals for AI PMs</a></li>
 </ul>
 <p class="tree-group">#3 Building and judgment</p>
 <ul>
@@ -235,7 +235,6 @@
 <li><a href="/docs/builds/openbudget/">OpenBudget: a self-hosted budget app</a></li>
 <li><a href="/docs/builds/harnessview/">harnessview: see your harness</a></li>
 <li><a href="/docs/builds/clawdling/">Clawdling: the open engine</a></li>
-<li><a href="/docs/builds/recruit-copilot/">recruit-copilot: a job search as a verification problem</a></li>
 <li><a href="/docs/builds/voiceclaw/">VoiceClaw: a phone agent</a></li>
 </ul>
 </details>
@@ -287,14 +286,14 @@
   
   
   <div class="mk">
-  <p class="mk-total mono">31 free items · 6 workflows · 52 individual skills, agents and hooks inside the Foundry plugins</p>
+  <p class="mk-total mono">30 free items · 6 workflows · 52 individual skills, agents and hooks inside the Foundry plugins</p>
   <div class="mk-start">
     <p class="mk-start-t">Add the AI Foundry marketplace once</p>
     <div class="mk-cmd"><code>claude plugin marketplace add ai-foundry-byu/foundry-marketplace</code><button type="button" class="mk-copy" data-copy="claude plugin marketplace add ai-foundry-byu/foundry-marketplace" aria-label="Copy the marketplace add command">Copy</button></div>
     <p class="mk-start-s">Then install any Foundry plugin by name, or type <code>/plugin</code> inside Claude Code to browse. The Foundry's own item pages are at <a href="https://ai-foundry-byu.github.io/foundry-marketplace/" target="_blank" rel="noopener">its marketplace site</a>.</p>
   </div>
   <details class="mk-labels"><summary>What the labels mean</summary><ul><li><span class="mk-m mk-m-verified">verified</span> Passed a live end-to-end run of its main path in a real Claude Code session.</li><li><span class="mk-m mk-m-beta">beta</span> Partly live-tested or unit-tested, with known gaps.</li><li><span class="mk-m mk-m-new">new</span> Little or no live testing yet. Try it on something low stakes first.</li><li><span class="mk-m mk-m-unrated">unrated</span> Not part of the Foundry&#x27;s recorded test runs. Its README states its own limits.</li></ul></details>
-  <nav class="mk-nav" aria-label="Marketplace categories"><ul><li><a href="#cat-plugin">Plugins <span class="mono">11</span></a></li><li><a href="#cat-skill">Skills <span class="mono">2</span></a></li><li><a href="#cat-agent">Agents <span class="mono">3</span></a></li><li><a href="#cat-hook">Hooks <span class="mono">1</span></a></li><li><a href="#cat-harness">Harnesses and tools <span class="mono">4</span></a></li><li><a href="#cat-template">Templates and specs <span class="mono">2</span></a></li><li><a href="#cat-guide">Guides <span class="mono">2</span></a></li><li><a href="#cat-workflow">Workflows <span class="mono">6</span></a></li></ul></nav>
+  <nav class="mk-nav" aria-label="Marketplace categories"><ul><li><a href="#cat-plugin">Plugins <span class="mono">10</span></a></li><li><a href="#cat-skill">Skills <span class="mono">2</span></a></li><li><a href="#cat-agent">Agents <span class="mono">3</span></a></li><li><a href="#cat-hook">Hooks <span class="mono">1</span></a></li><li><a href="#cat-harness">Harnesses and tools <span class="mono">4</span></a></li><li><a href="#cat-template">Templates and specs <span class="mono">2</span></a></li><li><a href="#cat-guide">Guides <span class="mono">2</span></a></li><li><a href="#cat-workflow">Workflows <span class="mono">6</span></a></li></ul></nav>
   <section class="mk-cat" aria-labelledby="cat-plugin"><h2 id="cat-plugin" class="group-title">Plugins</h2><p class="mk-cat-line">Install a whole set in one command. Updates come with it.</p><ol class="mk-grid"><li class="mk-card" id="item-foundry-sdlc">
   <p class="mk-meta"><span class="mk-m mk-m-beta" title="Partly live-tested or unit-tested, with known gaps.">beta</span><span>Starter set · AI Foundry</span><span class="mk-lic">MIT</span></p>
   <h3 class="mk-name">foundry-sdlc</h3>
@@ -376,15 +375,6 @@
   <details class="mk-limits"><summary>Known limits</summary><ul><li>An autonomous merge needs a repro command that fails while the bug is present and passes once it is fixed. Without one, fixes cannot auto-merge.</li><li>At most one auto-merge a day by default.</li></ul></details>
   
   <p class="mk-links"><a href="https://github.com/jddavenportOpen/claude-bug-squash" target="_blank" rel="noopener">Source</a></p>
-</li><li class="mk-card" id="item-recruit-copilot">
-  <p class="mk-meta"><span class="mk-m mk-m-beta" title="Partly live-tested or unit-tested, with known gaps.">beta</span><span>JD</span><span class="mk-lic">MIT</span></p>
-  <h3 class="mk-name">recruit (recruit-copilot)</h3>
-  <p class="mk-sum">Merge the resumes you already have into one experience bank, score open roles against goals you set, tailor a resume per posting, and check that a machine can still read it. It never applies for you.</p>
-  <p class="mk-note">Labeled beta in the Foundry marketplace&#x27;s own recorded runs.</p>
-  <div class="mk-install"><p class="mk-install-k">Terminal</p><div class="mk-cmd"><code>claude plugin marketplace add jddavenportOpen/recruit-copilot &amp;&amp; claude plugin install recruit@recruit-copilot</code><button type="button" class="mk-copy" data-copy="claude plugin marketplace add jddavenportOpen/recruit-copilot &amp;&amp; claude plugin install recruit@recruit-copilot" aria-label="Copy install line for recruit (recruit-copilot)">Copy</button></div></div>
-  <details class="mk-limits"><summary>Known limits</summary><ul><li>The round-trip check proves the text is present and readable in order. It cannot prove every commercial ATS parses it, so never call it ATS-verified.</li><li>The built-in PDF reader handles common resume PDFs, not every PDF.</li></ul></details>
-  
-  <p class="mk-links"><a href="https://github.com/jddavenportOpen/recruit-copilot" target="_blank" rel="noopener">Source</a> · <a href="/docs/builds/recruit-copilot/">Write-up</a></p>
 </li><li class="mk-card" id="item-clawdacademy">
   <p class="mk-meta"><span class="mk-m mk-m-unrated" title="Not part of the Foundry&#x27;s recorded test runs. Its README states its own limits.">unrated</span><span>JD</span><span class="mk-lic">MIT</span></p>
   <h3 class="mk-name">Clawdacademy (ai-fluency-trainer)</h3>
