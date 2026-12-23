@@ -1,4 +1,4 @@
 :HL["/showcase-app/_next/static/css/6faa50e026988230.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"x9-ouuE8M0IUx2Ci0cNJX","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"I7Y6Cv5xrmuxn-dRBYWCf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

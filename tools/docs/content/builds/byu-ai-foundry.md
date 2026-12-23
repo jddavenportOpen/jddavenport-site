@@ -1,6 +1,6 @@
 ---
 title: "The BYU AI Foundry"
-description: "The program I founded at BYU Marriott, where I've trained 30+ AI product builders, and the systems behind it."
+description: "The program I founded at BYU Marriott, and the systems behind it. 12+ projects shipped through the BYU AI Foundry, and I've trained 30+ AI product builders."
 section: builds
 group: "School and work"
 order: 130
@@ -14,7 +14,7 @@ This page covers what the Foundry is, what's public, and the parts of my own sys
 
 ## What the program does
 
-Builders come from a range of disciplines and work in small teams matched to what a project needs. I'm Managing Director - Lead PM.
+AI product builders come from a range of disciplines and work in small teams matched to what a project needs. I'm Managing Director - Lead PM.
 
 The work falls into three kinds, per the site:
 
