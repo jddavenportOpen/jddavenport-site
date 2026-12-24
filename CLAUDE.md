@@ -282,6 +282,9 @@ stamp ships without needing a commit.
 - **It refuses a dirty tree** (exit 3, `--allow-dirty` to override). A
   `version.json` naming HEAD while uncommitted edits get uploaded makes the gate
   certify a deploy whose contents are not the commit it names.
+- **It refuses an old clone** (exit 4, no override): `origin/main` must be in HEAD,
+  because a deploy uploads the whole directory and an old one takes `/r/` off the
+  site. Never run `vercel --prod` by hand. Tests: `bash tools/test-deploy.sh`.
 
 ---
 

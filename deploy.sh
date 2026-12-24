@@ -24,6 +24,11 @@
 # is precisely the drift the gate exists to catch. Override with --allow-dirty
 # only when you have a reason and can say what it is.
 #
+# It REFUSES an old clone too (exit 4, no override). A deploy uploads the whole
+# directory, so a clone without the newest main takes live things off the site.
+# On 2026-12-17 that dropped /resume for about two hours (by the version.json stamps); today it would drop /r/, the
+# link inside every sent resume. Tests: bash tools/test-deploy.sh
+#
 # A real deploy also refreshes the fallback numbers in brain.html and
 # showcase.html (tools/metrics/refresh_snapshot.py) and commits them locally. It
 # does not push: run `git push` after deploying to keep origin level.
@@ -41,7 +46,7 @@ for arg in "$@"; do
     --dry-run)     DRY_RUN=1 ;;
     --stamp-only)  STAMP_ONLY=1 ;;
     --allow-dirty) ALLOW_DIRTY=1 ;;
-    -h|--help)     sed -n '2,31p' "$0"; exit 0 ;;
+    -h|--help)     sed -n '2,34p' "$0"; exit 0 ;;
     *) echo "deploy.sh: unknown flag '$arg'" >&2; exit 2 ;;
   esac
 done
@@ -58,6 +63,22 @@ if [[ -n "$DIRTY" && "$ALLOW_DIRTY" -eq 0 ]]; then
   echo "           Commit first, or pass --allow-dirty if you mean it." >&2
   git status --short -- . ':(exclude)version.json' >&2
   exit 3
+fi
+
+if [[ "$DRY_RUN" -eq 0 && "$STAMP_ONLY" -eq 0 ]]; then
+  if ! git fetch -q origin main; then
+    echo "deploy.sh: cannot read origin/main, so cannot tell if this clone is old. Not deploying." >&2
+    exit 4
+  fi
+  if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+    echo "deploy.sh: this clone does not contain origin/main ($(git rev-parse --short FETCH_HEAD)). Deploying it" >&2
+    echo "           would take newer things off the live site. Run: git merge FETCH_HEAD, then try again." >&2
+    exit 4
+  fi
+  if [[ ! -f .vercel/project.json ]]; then
+    echo "deploy.sh: no .vercel/project.json, so vercel would make a new project instead of updating the site." >&2
+    exit 5
+  fi
 fi
 
 # Refresh the fallback snapshot in brain.html and showcase.html from the live
