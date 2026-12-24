@@ -643,5 +643,25 @@ html:not(.js) .copy{display:none}
   });
 })();
 </script>
+<script id="resume-link">
+/* A coded resume link lands here as /?r=<code> (vercel.json). Take the code off the address bar, then note one visit
+   once someone has really looked: five seconds on screen, or a scroll, touch or key. See privacy.html. */
+(function(){
+  try{
+    var u = new URL(location.href), c = u.searchParams.get('r');
+    if(!/^[a-z2-7]{8}$/.test(c || '')) return;
+    u.searchParams.delete('r');
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+    var seen = 0, acts = ['wheel','touchmove','pointerdown','keydown'];
+    var timer = setInterval(function(){ if(document.visibilityState === 'visible' && ++seen >= 5) note(); }, 1000);
+    function note(){
+      clearInterval(timer);
+      acts.forEach(function(a){ removeEventListener(a, note); });
+      try{ navigator.sendBeacon('/api/resume-visit?c=' + c); }catch(e){}
+    }
+    acts.forEach(function(a){ addEventListener(a, note, {passive:true}); });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

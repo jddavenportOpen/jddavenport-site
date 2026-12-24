@@ -3,6 +3,10 @@
   "outputDirectory": ".",
   "framework": null,
   "redirects": [
+    { "source": "/r/:code([a-z2-7]{8})", "destination": "/?r=:code", "permanent": false },
+    { "source": "/r/:code([a-z2-7]{8})/", "destination": "/?r=:code", "permanent": false },
+    { "source": "/r", "destination": "/", "permanent": false },
+    { "source": "/r/:rest(.*)", "destination": "/", "permanent": false },
     { "source": "/resume", "destination": "/resume.pdf", "permanent": false },
     { "source": "/resume/", "destination": "/resume.pdf", "permanent": false },
     {

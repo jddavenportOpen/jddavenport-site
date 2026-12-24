@@ -67,6 +67,13 @@ public set. Verify before widening the mirror.
 
 ---
 
+`/r/<code>` is printed inside JD's sent resumes since 2026-12 (the four `/r` redirects at the top of `vercel.json`).
+**Never remove them**, even if the visit log goes: a recruiter would click into a 404. To stop counting,
+delete the `resume-link` script in `index.html`; `api/resume-visit.js` and its table (`tools/resume-visits/table.sql`)
+can go after that. Tests: `node --test api/test-resume-visit.js`.
+
+---
+
 ## Design system: Warm Graphite
 
 Mirrored from the NC6 cockpit's `globals.css`. The identical `:root` block is
