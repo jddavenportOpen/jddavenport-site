@@ -29,6 +29,11 @@
 # On 2026-12-17 that dropped /resume for about two hours (by the version.json stamps); today it would drop /r/, the
 # link inside every sent resume. Tests: bash tools/test-deploy.sh
 #
+# It compares the pages with the owner's facts file, using a private tool that is
+# only on the owner's machine. Without the tool it says so and goes on. When the
+# check stops a release (exit 6), change what it lists. For a release that cannot
+# wait: bash deploy.sh --facts-ok "<reason>", which is recorded.
+#
 # A real deploy also refreshes the fallback numbers in brain.html and
 # showcase.html (tools/metrics/refresh_snapshot.py) and commits them locally. It
 # does not push: run `git push` after deploying to keep origin level.
@@ -41,12 +46,21 @@ DRY_RUN=0
 STAMP_ONLY=0
 ALLOW_DIRTY=0
 
-for arg in "$@"; do
+FACTS_OK=""
+
+while [[ $# -gt 0 ]]; do
+  arg="$1"; shift
   case "$arg" in
+    --facts-ok)
+      FACTS_OK="${1:-}"
+      if [[ -z "${FACTS_OK// /}" || "$FACTS_OK" == --* ]]; then
+        echo 'deploy.sh: --facts-ok needs a reason: --facts-ok "<reason>"' >&2; exit 2
+      fi
+      shift ;;
     --dry-run)     DRY_RUN=1 ;;
     --stamp-only)  STAMP_ONLY=1 ;;
     --allow-dirty) ALLOW_DIRTY=1 ;;
-    -h|--help)     sed -n '2,34p' "$0"; exit 0 ;;
+    -h|--help)     sed -n '2,40p' "$0"; exit 0 ;;
     *) echo "deploy.sh: unknown flag '$arg'" >&2; exit 2 ;;
   esac
 done
@@ -97,6 +111,31 @@ if [[ "$DRY_RUN" -eq 0 && "$STAMP_ONLY" -eq 0 ]]; then
     if ! git commit -q -m "snapshot: refresh brain and showcase fallback numbers from /api/metrics" -- "${SNAPSHOT_PAGES[@]}"; then
       echo "deploy.sh: could not commit the snapshot, deploying with the old one" >&2
       git checkout -- "${SNAPSHOT_PAGES[@]}" || true
+    fi
+  fi
+fi
+
+# Facts check: after the refresh, so it reads what ships. The tool decides by its
+# own date whether a mismatch stops the release (exit 6). If the tool cannot even
+# start, the same date, read from its source, decides.
+if [[ "$STAMP_ONLY" -eq 0 ]]; then
+  FACTS_TOOL="$HOME/agent-system/scripts/site_facts_check.py"
+  if [[ ! -f "$FACTS_TOOL" ]]; then
+    echo "deploy.sh: the facts check is not on this machine, going on without it"
+  else
+    FACTS_RC=0
+    python3.12 "$FACTS_TOOL" --site "$PWD" "--facts-ok=$FACTS_OK" || FACTS_RC=$?
+    if [[ "$FACTS_RC" -ne 0 && "$FACTS_RC" -ne 6 ]]; then
+      echo "deploy.sh: facts NOT checked, the tool ended with exit $FACTS_RC" >&2
+      FACTS_FROM="$(sed -n 's/^BLOCK_FROM = "\([0-9-]*\)".*/\1/p' "$FACTS_TOOL")"
+      if [[ -z "$FACTS_OK" && ! "$(date +%F)" < "$FACTS_FROM" ]]; then
+        FACTS_RC=6
+      fi
+    fi
+    if [[ "$FACTS_RC" -eq 6 ]]; then
+      echo "deploy.sh: stopped by the facts check, nothing was deployed." >&2
+      echo "           If this release cannot wait: bash deploy.sh --facts-ok \"<reason>\"" >&2
+      exit 6
     fi
   fi
 fi

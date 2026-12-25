@@ -285,6 +285,9 @@ stamp ships without needing a commit.
 - **It refuses an old clone** (exit 4, no override): `origin/main` must be in HEAD,
   because a deploy uploads the whole directory and an old one takes `/r/` off the
   site. Never run `vercel --prod` by hand. Tests: `bash tools/test-deploy.sh`.
+- **It compares the pages with the owner's facts file** (exit 6 when that stops a release).
+  Change what it lists, or, when a release cannot wait, pass `--facts-ok "<reason>"`,
+  which is recorded. The tool is private: without it the step prints one line and goes on.
 
 ---
 
