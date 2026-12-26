@@ -10,7 +10,7 @@ sources: ["aie-nyc-2026-10-12"]
 
 Part of my AI Core Skills series. It builds on [#1 Agent evals](/docs/ai-core-skills/agent-evals/), and if you want posts like this in your inbox, [join the newsletter](https://jddavenport.com/newsletter).
 
-*By JD Davenport. I'm an MBA student at BYU and the founder of AI Foundry, and I run my own multi-agent system, which means I keep finding out where it breaks.*
+*By JD Davenport. I have an MBA from BYU Marriott (2026), I founded the BYU AI Foundry, and I run my own multi-agent system, which means I keep finding out where it breaks.*
 
 On October 12, 2026 I spent a day at AI Engineer in New York. Four sessions there, taken together, made the best crash course on agent quality I have found:
 

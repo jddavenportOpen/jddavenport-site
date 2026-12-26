@@ -10,7 +10,7 @@ sources: ["anthropic-employment-2026-10-16"]
 
 Part of my AI Core Skills series. #1 was [agent evals](/docs/ai-core-skills/agent-evals/) and #2 was [agent tracing](/docs/ai-core-skills/agent-tracing/). This one is less technical and more about careers, and it leans on both. If you want these in your inbox, [join the newsletter](https://jddavenport.com/newsletter).
 
-*By JD Davenport. I'm an MBA student at BYU and the founder of AI Foundry, where MBAs build AI systems for real clients.*
+*By JD Davenport. I have an MBA from BYU Marriott (2026), and I founded the BYU AI Foundry, where MBAs build AI systems for real clients.*
 
 Everyone talks about AI replacing junior engineers. Anthropic just published data on its own workforce, and the bigger story for MBAs is what happened to everyone else. This guide covers what the report says, how much weight to put on it, the two skills it points to (building and judgment), what those skills are and are not, and prompts and drills you can start this week.
 

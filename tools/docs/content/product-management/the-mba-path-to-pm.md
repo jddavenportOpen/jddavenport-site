@@ -71,7 +71,7 @@ Cut every phrase that every other resume has: "cross-functional," "strategic thi
 
 **Lower value for PM specifically:** classes you'd take anyway for other reasons. Take them, just don't count on them to get you hired.
 
-The most valuable MBA experience for PM isn't a class. It's a project where you own the product decisions and ship something real to a real user. That's why I founded the BYU AI Foundry at BYU Marriott. I've trained 30+ AI product builders there, and 12+ projects shipped through the BYU AI Foundry. Whatever your school has like that, get into it. If it doesn't exist, start it.
+The most valuable MBA experience for PM isn't a class. It's a project where you own the product decisions and ship something real to a real user. That's why I founded the BYU AI Foundry at BYU Marriott. I've trained 30+ AI product builders there, and 20+ projects shipped through the BYU AI Foundry. Whatever your school has like that, get into it. If it doesn't exist, start it.
 
 ## The interview loop
 

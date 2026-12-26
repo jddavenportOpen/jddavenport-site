@@ -9,7 +9,7 @@ sources: ["product-management/breaking-into-pm.mdx", "product-management/truth-a
 
 You've probably done product work already. You just didn't call it that. Product management is deciding what's worth building, getting a team to build it, and finding out whether it worked. Those skills show up in engineering, consulting, design, marketing and operations. The gap between you and a PM job is usually evidence and framing, not ability.
 
-I didn't come in through a formal program. My path went sideways: a developer job first, then a hybrid PM and developer role at a small energy company, product consulting at Deloitte, co-founder and CPO at a funded startup, then Principal PM at National Grid. Each step added proof that I could decide what to build and ship it. That's the whole game.
+I didn't come in through a formal program. My path went sideways: a developer job first, then a hybrid PM and developer role at a small energy company, product consulting at Deloitte, then Principal PM at National Grid. Each step added proof that I could decide what to build and ship it. That's the whole game.
 
 ## What you'll learn
 

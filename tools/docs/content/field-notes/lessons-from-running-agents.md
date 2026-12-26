@@ -49,7 +49,7 @@ What I learned running them:
 - **Every loop names its off switch.** Watchers expire after 30 days by default. No immortal loops.
 - **Alert on change, not on schedule.** A four-hourly re-send of the same unchanged list was my single biggest noise complaint. Content-hash it or don't send it.
 - **Know your scheduler's limits.** On macOS, cron can't access the login Keychain, so jobs that need credentials there have to be LaunchAgents.
-- **Measure work, not uptime.** A session once sat on a confirmation dialog nobody could see for four and a half hours. Nothing crashed, so nothing alerted. Liveness checks now ask "did you do work?" instead of "are you running?"
+- **Measure work, not uptime.** A session once sat for hours on a confirmation dialog nobody could see. Nothing crashed, so nothing alerted. Liveness checks now ask "did you do work?" instead of "are you running?"
 
 ## 5. Enforce with machines, not memos
 

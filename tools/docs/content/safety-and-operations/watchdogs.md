@@ -65,7 +65,7 @@ The detector had its own bug, which is worth knowing about. It looked up a worke
 
 ## Wedged sessions
 
-Teardown Failure 3: the CLI under one daemon hit a usage limit and popped a confirmation dialog. The daemon sat waiting on a prompt no human would ever see, and inbound messages queued silently for four and a half hours. Nothing crashed, so nothing alerted.
+Teardown Failure 3: the CLI under one daemon hit a usage limit and popped a confirmation dialog. The daemon sat waiting on a prompt no human would ever see, and inbound messages queued silently for hours. Nothing crashed, so nothing alerted.
 
 The fix had two parts: a watchdog that detects that stuck state and confirms the dialog automatically, and liveness checks that measure output (messages processed, work completed, state advanced) instead of process health.
 

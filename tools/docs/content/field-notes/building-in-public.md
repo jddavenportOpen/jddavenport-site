@@ -14,7 +14,7 @@ I post about what I build while I'm building it: what shipped, what broke, what 
 Three reasons, none of them about follower counts.
 
 - **Receipts make me better.** A post that says "the agents found seven bugs this weekend" has to be true on Monday when someone asks which seven. Writing for strangers forces me to check.
-- **Failures teach more than wins.** My most useful posts are the ones where something broke: the restart that killed every session at once, the phone tab that resurrected closed sessions, the dialog box that froze the system for four and a half hours. People building the same thing need those more than a highlight reel.
+- **Failures teach more than wins.** My most useful posts are the ones where something broke: the restart that killed every session at once, the phone tab that resurrected closed sessions, the dialog box that froze the system for hours. People building the same thing need those more than a highlight reel.
 - **Public work is a better resume than a resume.** A repo someone can clone and a teardown they can check say more than a bullet point.
 
 What I keep private: the code of the system itself (it runs my actual life and work), anything personal, and anything that would map my attack surface. What I publish: architecture, failures with root causes, dated numbers, and the parts I've extracted into [public repos](https://github.com/jddavenportOpen).

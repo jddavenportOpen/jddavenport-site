@@ -57,8 +57,8 @@ served file has to be added to that curated set or it will 404 in prod.
 
 `/showcase` is the QR target printed on JD's business cards (2026-09-24) and
 `/brain` is linked from it. Removing either breaks printed cards: both are
-watched for uptime. `resume.pdf` is the 2-page main resume, general Anthropic PM
-(since 2026-11-22: `JD-Davenport-AIPM-2page-f10-public`, the public copy of the pinned `ai-pm-f9` family master with the 2026-11-23 edits in
+watched for uptime. `resume.pdf` is the owner's newest 2-page resume without the phone number
+(since 2026-12-25: `JD-Davenport-AI-PM-2page-v35-public`, in
 `~/clawd/domains/recruiting/state/resumes/public/`; rebuild there with `master_resume_build.py`, never hand-edit the PDF).
 
 The curation is load-bearing, not cosmetic: `api/send-email-via-gog.js` in this

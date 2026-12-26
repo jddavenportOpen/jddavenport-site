@@ -45,7 +45,7 @@ So "agents do the work" needs an asterisk: agents do the work up to the point wh
 
 ### 2. Reliability is real engineering, and someone pays for it
 
-A SaaS vendor does the boring reliability work for you. Run your own agents and it's yours. I've had a restart kill every live session at once, a hidden confirmation dialog freeze the system for four and a half hours, and an agent-to-agent call that failed by returning an empty answer that looked like a real one. Each fix was a piece of infrastructure: guards, watchdogs, a durable message bus.
+A SaaS vendor does the boring reliability work for you. Run your own agents and it's yours. I've had a restart kill every live session at once, a hidden confirmation dialog freeze the system for hours, and an agent-to-agent call that failed by returning an empty answer that looked like a real one. Each fix was a piece of infrastructure: guards, watchdogs, a durable message bus.
 
 The cost doesn't vanish when you drop the license. It moves into engineering. For a team without that skill, the SaaS is still cheaper.
 

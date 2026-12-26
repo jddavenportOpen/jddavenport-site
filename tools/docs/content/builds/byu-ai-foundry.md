@@ -1,6 +1,6 @@
 ---
 title: "The BYU AI Foundry"
-description: "The program I founded at BYU Marriott, and the systems behind it. 12+ projects shipped through the BYU AI Foundry, and I've trained 30+ AI product builders."
+description: "The program I founded at BYU Marriott, and the systems behind it. 20+ projects shipped through the BYU AI Foundry, and I've trained 30+ AI product builders."
 section: builds
 group: "School and work"
 order: 130
